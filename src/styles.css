@@ -116,7 +116,7 @@ img { display: block; max-width: 100%; }
 .course__stage[data-hosts='crowd'] { justify-content: flex-start; }
 .course__stage[data-hosts='crowd'] .floater { width: 60%; margin-left: 2%; }
 .course__stage[data-hosts='crowd'] .floater .chatter { left: 82%; bottom: 58%; }
-.course__stage[data-hosts='crowd'] .is-crowd { width: 100%; margin: -4% 0 0; }
+.course__stage[data-hosts='crowd'] .is-crowd { width: 100%; margin: 3% 0 0; }
 .course__line { font-size: clamp(20px, calc(5.4 * var(--u)), 26px); line-height: 1.35; letter-spacing: -0.02em; margin: 24px 0 14px; }
 .course__menu > ul:first-child { margin-top: 14px; }
 .dish { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 14px; width: calc(100% + 2 * var(--g)); margin-inline: calc(-1 * var(--g)); padding: 20px var(--g); }
