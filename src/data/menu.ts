@@ -129,7 +129,7 @@ export const courses: Course[] = [
       { name: '오합지졸', still: 'cast/meerkats.webp', model: 'models/meerkat.glb', alt: '제각각 딴 데를 보는 미어캣 다섯 마리', crowd: 5 },
     ],
     dishes: [
-      { id: 'galbijjim', ko: '갈비찜', en: 'Galbijjim', note: '제일 오래 걸리는 메뉴. 그래도 고르면 한뿌.', paper: HONEY },
+      { id: 'galbijjim', ko: '갈비찜', en: 'Galbijjim', note: '인스턴트팟으로 두번째 도전합니다', paper: HONEY },
       { id: 'kimchijjigae', ko: '김치찌개', en: 'Kimchi Jjigae', note: '전골처럼 오랜시간 자글자글 졸인 삼겹살 가득 김치찌개', paper: MINT },
       { id: 'budaejjigae', ko: '부대찌개', en: 'Budae Jjigae', note: '부대찌개는 산마루에서만 먹나요?', paper: PINE },
       { id: 'dakbokkeumtang', ko: '닭볶음탕', en: 'Dakbokkeumtang', note: '감자까지 빨갛게 졸였뿌. 아래 사는 피피새한테는 비밀이뿌.', paper: SKY },
