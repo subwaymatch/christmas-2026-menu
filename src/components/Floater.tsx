@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { asset, type Animal } from '../data/menu'
+import { Chatter } from './Chatter'
 
 type Props = {
   animal: Animal
@@ -17,7 +18,7 @@ export function Floater({ animal, cheer = 0, yaw = 0, seed = 0, className = '' }
   const still = useRef<HTMLImageElement>(null)
   const stage = useRef<{ hop: () => void; dispose: () => void } | null>(null)
   const [live, setLive] = useState(false)
-  const model = animal.model
+  const { model, crowd = 1, headroom = 0 } = animal
 
   useEffect(() => {
     if (!model || !canvas.current) return
@@ -28,7 +29,7 @@ export function Floater({ animal, cheer = 0, yaw = 0, seed = 0, className = '' }
         if (!e.isIntersecting) return
         near.disconnect()
         import('../three/mount')
-          .then(({ mountStage }) => (gone ? null : mountStage(canvas.current!, asset(model), { yaw, seed })))
+          .then(({ mountStage }) => (gone ? null : mountStage(canvas.current!, asset(model), { yaw, seed, crowd, headroom })))
           .then((s) => {
             if (!s) return
             if (gone) return s.dispose()
@@ -46,7 +47,7 @@ export function Floater({ animal, cheer = 0, yaw = 0, seed = 0, className = '' }
       stage.current?.dispose()
       stage.current = null
     }
-  }, [model, yaw, seed])
+  }, [model, yaw, seed, crowd, headroom])
 
   useEffect(() => {
     if (!cheer) return
@@ -65,12 +66,14 @@ export function Floater({ animal, cheer = 0, yaw = 0, seed = 0, className = '' }
   }, [cheer])
 
   return (
-    <div ref={box} className={`floater ${live ? 'is-live' : ''} ${className}`} style={{ '--seed': seed } as React.CSSProperties}>
+    <div ref={box} className={`floater ${live ? 'is-live' : ''} ${crowd > 1 ? 'is-crowd' : ''} ${className}`} style={{ '--seed': seed, '--headroom': headroom } as React.CSSProperties}>
       <div className="floater__drift">
         <img ref={still} src={asset(animal.still)} alt={live ? '' : animal.alt} draggable={false} />
       </div>
       <i className="floater__shadow" />
       {model && <canvas ref={canvas} role="img" aria-label={`${animal.alt}. 좌우로 돌려볼 수 있어요.`} aria-hidden={!live} />}
+      {animal.says && <Chatter lines={animal.says} wait={seed * 260} />}
+      {animal.name && <p className="floater__name">{animal.name}</p>}
     </div>
   )
 }

@@ -32,9 +32,11 @@ function along(p, pts) {
 /**
  * spec.neck   { y, soft, at }          everything above y follows the head
  * spec.parts  { name: { on, line, r, from } }  a limb: starts at line[0], fades in over `from` of its length
+ *              `below`, `past` and `ahead` cut it off at a height, a side or a depth
  * spec.puffs  { name: { on, at, r, max } }     a soft bulge: belly, muzzle
  * spec.eyes   [{ at: [x, y], r: [rx, ry], tilt }], spec.lid '#rrggbb',
  * spec.glints [[x, y], [x, y]], spec.brows [[[x, y], [x, y]], ...] (lower edges), spec.front (smallest z of the face). Left eye first, as you look at it.
+ * spec.tears  [[[x, y], ...], ...]    paths down the cheeks, laid onto the skin; spec.onion [x, y, z, size]
  */
 export function rig(doc, spec, smooth) {
   const prim = doc.getRoot().listMeshes()[0].listPrimitives()[0]
@@ -62,7 +64,9 @@ export function rig(doc, spec, smooth) {
       const { d, t } = along(v, p.line)
       // `below` keeps an arm from tugging at a chin that hangs over it.
       const reach = p.below === undefined ? 1 : 1 - ease(p.below - (p.edge ?? 0.012), p.below + (p.edge ?? 0.012), v[1])
-      const member = (1 - ease(p.r, p.r * 1.35, d)) * reach
+      // `past` keeps a wing from tugging at the flank it lies against: only skin beyond this x belongs to it.
+      const beyond = p.past === undefined ? 1 : ease(Math.abs(p.past), Math.abs(p.past) + 0.014, v[0] * Math.sign(p.past))
+      const member = (1 - ease(p.r, p.r * 1.35, d)) * reach * beyond * (p.ahead === undefined ? 1 : ease(p.ahead, p.ahead + 0.014, v[2]))
       if (p.on === 'body') outside = Math.max(outside, member)
       pull[name] = member * ease(0, p.from ?? 0.4, t)
       if (p.tip) {
@@ -118,6 +122,18 @@ export function rig(doc, spec, smooth) {
     prim.setAttribute('TEXCOORD_1', accessor('VEC2', uv))
   }
 
+  const skinAt = ([x, y]) => {
+    let best = [Infinity, 0]
+    for (let i = 0; i < n; i++) {
+      const v = pos.getElement(i, [])
+      if (v[2] < spec.front || nor.getElement(i, [])[2] < 0) continue
+      const d = Math.hypot(v[0] - x, v[1] - y)
+      if (d < best[0]) best = [d, v[2]]
+    }
+    return [x, y, best[1]]
+  }
+  const from = (v, b) => v.map((x, k) => +(x - bones[id[b]].at[k]).toFixed(4))
+
   const nodes = bones.map((b) => doc.createNode(b.name))
   bones.forEach((b, i) => {
     const up = b.on ? bones[id[b.on]].at : [0, 0, 0]
@@ -140,6 +156,8 @@ export function rig(doc, spec, smooth) {
       const slope = (by - ay) / (bx - ax)
       return [ay - slope * ax, slope]
     }),
+    tears: spec.tears?.map((line) => line.flatMap((p) => from(skinAt(p), 'head'))),
+    onion: spec.onion && [...from(spec.onion.slice(0, 3), 'body'), spec.onion[3]],
     ...spec.extras,
   })
 }

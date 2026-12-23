@@ -28,6 +28,9 @@ Without it, KakaoTalk shows the link but not the cover picture.
 | Colours and layout (`--max` is the widest the page gets) | `src/styles.css` |
 | How the 3D animals move | `src/three/rig.ts` |
 
+Speech bubbles are the `says` lines in `menu.ts`. Each line is one thing an animal says, and ` / ` marks where the bubble
+breaks it into pieces.
+
 An animal with a `model` floats in 3D. One without floats as a cut-out picture. To upgrade one, add its GLB to
 `public/models` and a `model` line in `menu.ts`.
 
@@ -37,7 +40,9 @@ paste. Nothing is stored on a server; her picks are remembered only in her brows
 ## The 3D animals
 
 They were made with Seed3D 3.0 on Kie.ai from a front and a back picture. The grumpy little chipmunk is the smiling one
-with a repainted face and redder fur. The zebra and the penguins are still pictures. To add another animal:
+with a repainted face and redder fur. The meerkats are one model five times over,
+and the penguins are still pictures. 붱이, 마멋 and 피카 had a stray second pair of feet smoothed away, and 파랑새 and
+피피새 got their tail feathers added, before step 1. To add another animal:
 
 1. Shrink the model. Seed3D files arrive at about 60 MB with flat colours; this gets one under 1 MB and bakes in soft
    shadows.
@@ -48,7 +53,7 @@ with a repainted face and redder fur. The zebra and the penguins are still pictu
 
 2. Start `npm run dev`, open `/tools/measure.html?m=/models/name.glb` and read off where the neck, ears, arms, tail and
    eyes are. Write them down in `tools/rigs/name.json`, starting from a copy of `sunny.json`.
-   `extras` holds its temperament: `talk` for somebody who never stops, `nod`, `scan`, `rumble`, `peek` and so on. They
+   `extras` holds its temperament: `talk` for somebody who never stops, `weep`, `climb`, `scan`, `peek` and so on. They
    are explained at the top of `src/three/rig.ts`.
 
 3. Shrink it again with that file at the end. The model now has bones and eyelids, and comes to life on the page.

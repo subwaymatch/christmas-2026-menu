@@ -1,6 +1,5 @@
 import { useState } from 'react'
 import type { Course as CourseData } from '../data/menu'
-import { Chatter } from './Chatter'
 import { Floater } from './Floater'
 import { Stamp } from './Stamp'
 
@@ -13,12 +12,11 @@ export function Course({ course, flip, picks, onToggle }: Props) {
   return (
     <section className={`course ink-${course.ink} ${flip ? 'is-flipped' : ''}`} aria-labelledby={`${course.id}-title`}>
       <h2 id={`${course.id}-title`} lang="en">{course.title}</h2>
-      <div className="course__stage" data-hosts={course.hosts.length}>
+      <div className="course__stage" data-hosts={course.hosts.some((h) => h.crowd) ? 'crowd' : course.hosts.length}>
         <div className="course__frame" aria-hidden="true" />
         {course.hosts.map((h, i) => (
           <Floater key={h.still} animal={h} cheer={cheer} yaw={h.yaw} seed={i * 1.3 + course.title.length} />
         ))}
-        {course.chatter && <Chatter lines={course.chatter} />}
         <p className="aside" aria-live="polite">{chosen ? course.cheer : course.idle}</p>
       </div>
       <div className="course__menu">

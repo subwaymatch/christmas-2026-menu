@@ -1,9 +1,22 @@
 import * as THREE from 'three'
+import { giftBox } from './props'
 import { createRig } from './rig'
 import { loadModel, normalise, studioEnvironment, studioLights } from './studio'
 
 /** Fraction of the canvas height the model fills; the rest is room to float and hop. */
 export const FILL = 0.74
+
+const VIEW = 2 / FILL
+const REACH = VIEW / (2 * Math.tan(THREE.MathUtils.degToRad(11)))
+
+/** Where everyone in a crowd stands: [x, z, size, facing]. Nobody keeps the line. */
+const RABBLE = [
+  [-1.52, 0.1, 0.84, 0.5],
+  [-0.74, -0.55, 0.98, -0.35],
+  [0.02, 0.35, 0.8, 0.12],
+  [0.76, -0.5, 0.94, 2.75],
+  [1.5, 0.12, 0.86, -0.7],
+]
 
 type Stage = { visible: boolean; waited: number; draw: (dt: number) => void }
 
@@ -22,8 +35,6 @@ function createStudio() {
   scene.environmentIntensity = 0.72
   scene.add(studioLights())
   const camera = new THREE.PerspectiveCamera(22, 1, 0.1, 50)
-  camera.position.set(0, 0.22, 2 / FILL / (2 * Math.tan(THREE.MathUtils.degToRad(11))))
-  camera.lookAt(0, 0, 0)
 
   const stages = new Set<Stage>()
   const size = new THREE.Vector2()
@@ -33,7 +44,7 @@ function createStudio() {
   let turn = 0
   const tick = (now: number) => {
     frame = requestAnimationFrame(tick)
-    const dt = (now - last) / 1000
+    const dt = Math.max(now - last, 0) / 1000 // the first frame can be stamped before wake() ran
     last = now
     // On a phone that can't keep up, the figures take turns instead of all stuttering.
     pace += (Math.min(dt, 0.1) - pace) * 0.05
@@ -62,13 +73,17 @@ function createStudio() {
     stages,
     wake,
     /** Draws one figure alone and copies it to `to`. */
-    shoot(figure: THREE.Object3D, to: CanvasRenderingContext2D) {
+    shoot(figure: THREE.Object3D, to: CanvasRenderingContext2D, headroom = 0) {
       const { width: w, height: h } = to.canvas
       if (!w || !h) return
       renderer.getSize(size)
       if (w > size.x || h > size.y) renderer.setSize(Math.max(w, size.x), Math.max(h, size.y), false)
       renderer.setViewport(0, 0, w, h)
       renderer.setScissor(0, 0, w, h)
+      // More headroom steps back and looks up, so the ground stays where it is.
+      const up = (headroom * VIEW) / 2
+      camera.position.set(0, 0.22 + up, REACH * (1 + headroom))
+      camera.lookAt(0, up, 0)
       camera.aspect = w / h
       camera.updateProjectionMatrix()
       figure.visible = true
@@ -98,18 +113,28 @@ function contactShadow() {
 }
 
 /** Puts a floating, draggable model on a canvas. Only draws while it is on screen. */
-export async function mountStage(canvas: HTMLCanvasElement, url: string, opts: { yaw: number; seed: number }) {
+export async function mountStage(canvas: HTMLCanvasElement, url: string, opts: { yaw: number; seed: number; crowd?: number; headroom?: number }) {
   const studio = (shared ??= createStudio())
-  const model = await loadModel(url)
-  const figure = normalise(model, 2)
-  const turntable = new THREE.Group()
-  turntable.rotation.y = opts.yaw
-  turntable.add(figure)
-  const shadow = contactShadow()
+  const { crowd = 1, headroom = 0 } = opts
+  const models = await Promise.all(Array.from({ length: crowd }, () => loadModel(url)))
   const set = new THREE.Group()
-  set.add(turntable, shadow.mesh)
-
-  const rig = createRig(figure, opts.seed)
+  const cast = models.map((model, i) => {
+    const [x, z, size, facing] = crowd > 1 ? RABBLE[i % RABBLE.length] : [0, 0, 1, 0]
+    const figure = normalise(model, 2)
+    const turntable = new THREE.Group()
+    turntable.rotation.y = opts.yaw + facing
+    turntable.position.set(x, size - 1, z)
+    turntable.scale.setScalar(size)
+    turntable.add(figure)
+    const shadow = contactShadow()
+    shadow.mesh.position.x = x
+    shadow.mesh.position.y += z * -0.06
+    shadow.mesh.position.z += z
+    set.add(turntable, shadow.mesh)
+    const rig = createRig(figure, opts.seed + i * 1.9)
+    if (rig.climbs) turntable.add(giftBox())
+    return { rig, shadow, size: crowd > 1 ? size * 0.62 : 1 }
+  })
   const paper = canvas.getContext('2d')!
   const calm = matchMedia('(prefers-reduced-motion: reduce)')
   const look = { x: 0, y: 0, at: -9e9 }
@@ -123,11 +148,14 @@ export async function mountStage(canvas: HTMLCanvasElement, url: string, opts: {
     draw(dt) {
       time += dt
       const watching = dragging || performance.now() - look.at < 2600
-      const lift = rig.update(time, dt, { x: look.x, y: look.y, watching, dragging, still: calm.matches })
-      const s = 1 - lift * 2.2
-      shadow.mesh.scale.set(s, s, 1)
-      shadow.material.opacity = 0.9 - lift * 3.5
-      studio.shoot(set, paper)
+      cast.forEach(({ rig, shadow, size }, i) => {
+        // In a crowd there is always one who isn't paying attention.
+        const lift = rig.update(time, dt, { x: look.x, y: look.y, watching: watching && i !== 3, dragging, still: calm.matches })
+        const s = Math.max(1 - lift * 2.2, 0.4) * size
+        shadow.mesh.scale.set(s, s, 1)
+        shadow.material.opacity = Math.max(0.9 - lift * 3.5, 0.15)
+      })
+      studio.shoot(set, paper, headroom)
     },
   }
   const resize = () => {
@@ -143,7 +171,7 @@ export async function mountStage(canvas: HTMLCanvasElement, url: string, opts: {
     look.x = THREE.MathUtils.clamp((e.clientX - r.left - r.width / 2) / (innerWidth / 2), -1, 1)
     look.y = THREE.MathUtils.clamp(-(e.clientY - r.top - r.height * 0.4) / (innerHeight / 2), -1, 1)
     look.at = performance.now()
-    if (dragging) rig.drag((e.clientX - lastX) * 0.012)
+    if (dragging) for (const { rig } of cast) rig.drag((e.clientX - lastX) * 0.012)
     lastX = e.clientX
   }
   const onDown = (e: PointerEvent) => {
@@ -172,7 +200,7 @@ export async function mountStage(canvas: HTMLCanvasElement, url: string, opts: {
   io.observe(canvas)
 
   return {
-    hop: rig.hop,
+    hop: () => cast.forEach(({ rig }, i) => rig.hop(i * 0.13)),
     dispose() {
       events.abort()
       ro.disconnect()
@@ -180,9 +208,11 @@ export async function mountStage(canvas: HTMLCanvasElement, url: string, opts: {
       studio.stages.delete(stage)
       studio.scene.remove(set)
       studio.wake()
-      shadow.material.map!.dispose()
-      shadow.material.dispose()
-      shadow.mesh.geometry.dispose()
+      for (const { shadow } of cast) {
+        shadow.material.map!.dispose()
+        shadow.material.dispose()
+        shadow.mesh.geometry.dispose()
+      }
     },
   }
 }

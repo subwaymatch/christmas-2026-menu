@@ -1,5 +1,5 @@
 import { useState, type Ref } from 'react'
-import { asset, dishById, penguins, zebra } from '../data/menu'
+import { asset, dishById, penguins, pika } from '../data/menu'
 import { Family } from './Family'
 import { Floater } from './Floater'
 import { Postmark, Stamp } from './Stamp'
@@ -8,9 +8,9 @@ type Props = { picks: string[]; onRemove: (id: string) => void; cheer: number; r
 type Sent = null | 'shared' | 'copied' | 'manual'
 
 const RECEIPT: Record<Exclude<Sent, null>, string> = {
-  shared: '주문이 셰프에게 날아갔어요!',
-  copied: '주문서를 복사했어요. 셰프에게 붙여넣기만 하면 끝!',
-  manual: '아래 주문서를 길게 눌러 복사한 뒤 셰프에게 보내주세요.',
+  shared: '주문이 셰프에게 날아갔뿌!',
+  copied: '주문서를 복사했뿌! 셰프에게 붙여넣기만 하면 끝이뿌!',
+  manual: '아래 주문서를 길게 눌러 복사한 뒤 셰프에게 보내뿌.',
 }
 
 // A flock, not a grid: every penguin gets its own size, tilt and tempo.
@@ -60,9 +60,9 @@ export function Order({ picks, onRemove, cheer, ref }: Props) {
 
       {chosen.length === 0 ? (
         <div className="order__empty">
-          <Floater animal={zebra} seed={0.6} />
+          <Floater animal={pika} seed={0.6} />
           <div>
-            <p className="order__sulk">아직 하나도 안 골라서 얼룩말이 삐졌어요.</p>
+            <p className="order__sulk">아직 하나도 안 골라서 피카가 삐졌뿌. 그래도 홍보는 한뿌.</p>
             <a className="button" href="#noodle-title">메뉴 보러 가기</a>
           </div>
         </div>
@@ -103,10 +103,11 @@ export function Order({ picks, onRemove, cheer, ref }: Props) {
             {sent && (
               <>
                 <p>{RECEIPT[sent]}</p>
-                {sent === 'manual' ? <pre>{letter}</pre> : <p className="order__ps">셋은 표정이 저래도, 넷 다 지금 아주 신났습니다.</p>}
+                {sent === 'manual' ? <pre>{letter}</pre> : <p className="order__ps">셋은 표정이 저래도, 넷 다 지금 아주 신났뿌.</p>}
               </>
             )}
           </div>
+          <Floater animal={pika} cheer={party || cheer} yaw={0.12} seed={0.6} className="order__pika" />
         </div>
       )}
 
