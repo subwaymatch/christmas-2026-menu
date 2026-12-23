@@ -40,12 +40,12 @@ There are four versions in `public/models`. The site uses the first; to switch, 
 
 | File | Made with |
 | --- | --- |
-| `chipmunk-sculpted.glb` | The script below |
+| `chipmunk-seed3d.glb` | Seed3D 3.0 on Kie.ai, front and back pictures |
 | `chipmunk-rodin.glb` | Rodin Gen-2 on Replicate, front picture |
 | `chipmunk-seed3d-front.glb` | Seed3D 3.0 on Kie.ai, front picture |
-| `chipmunk-seed3d.glb` | Seed3D 3.0 on Kie.ai, front and back pictures |
+| `chipmunk-sculpted.glb` | The script below |
 
-Compare the last three live with `npm run dev`, at `/compare`. Seed3D models arrive at about 60 MB with flat colours.
+Compare the first three live with `npm run dev`, at `/compare`. Seed3D models arrive at about 60 MB with flat colours.
 This shrinks one and bakes in soft shadows:
 
 ```bash

@@ -115,7 +115,7 @@ export function Order({ picks, onRemove, cheer, ref }: Props) {
             {sent && (
               <>
                 <p>{RECEIPT[sent]}</p>
-                {sent === 'manual' ? <pre>{letter}</pre> : <p className="order__ps">셰프가 웃었습니다. 일 년에 한 번 있는 일입니다.</p>}
+                {sent === 'manual' ? <pre>{letter}</pre> : <p className="order__ps">표정은 이래도 둘 다 지금 아주 신났습니다.</p>}
               </>
             )}
           </div>

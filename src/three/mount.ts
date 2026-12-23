@@ -61,6 +61,7 @@ export async function mountStage(canvas: HTMLCanvasElement, url: string, input: 
   let frame = 0
   let last = 0
   let time = 0
+  let ready = false
 
   const resize = () => {
     const { clientWidth: w, clientHeight: h } = canvas
@@ -69,6 +70,8 @@ export async function mountStage(canvas: HTMLCanvasElement, url: string, input: 
     renderer.setSize(w, h, false)
     camera.aspect = w / h
     camera.updateProjectionMatrix()
+    // Resizing wipes the canvas, and off screen nothing else would repaint it.
+    if (ready) renderer.render(scene, camera)
   }
   const draw = (now: number) => {
     frame = requestAnimationFrame(draw)
@@ -115,6 +118,9 @@ export async function mountStage(canvas: HTMLCanvasElement, url: string, input: 
   io.observe(canvas)
   resize()
   await renderer.compileAsync(scene, camera)
+  // The picture underneath hides as soon as we return, so there must be something to see.
+  ready = true
+  renderer.render(scene, camera)
 
   return {
     hop: rig.hop,

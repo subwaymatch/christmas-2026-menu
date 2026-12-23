@@ -25,7 +25,7 @@ const HONEY = '#efb84a'
 
 export const chef: Animal = {
   still: 'cast/chipmunk-chef.webp',
-  model: 'models/chipmunk-sculpted.glb',
+  model: 'models/chipmunk-seed3d.glb',
   alt: '요리사 모자를 쓰고 초록 줄무늬 목도리를 두른 뾰로통한 다람쥐',
 }
 export const her: Animal = {
