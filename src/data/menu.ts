@@ -1,4 +1,4 @@
-// Everything she reads or picks lives here. Edit freely; nothing else needs to change.
+// Everything she reads lives here. Edit freely; nothing else needs to change.
 
 export type Dish = { id: string; ko: string; en: string; note: string; paper: string }
 
@@ -25,9 +25,6 @@ export type Course = {
   /** Above the dishes. */
   line?: string
   hosts: Animal[]
-  /** Under the figures until a dish is picked, when `cheer` takes over. */
-  idle?: string
-  cheer: string
   dishes: Dish[]
 }
 
@@ -67,6 +64,13 @@ export const pika: Animal = {
   alt: '한 손을 번쩍 들고 활짝 웃는 피카',
   says: ['요리 레시피는 / 제 유튜브를 / 참고해주시피카! / 마음에 들면 / 좋댓구알 / 부탁드리피카!'],
 }
+
+/** The last word, next to 피카. */
+export const greeting = {
+  title: '메리 쿠리스마스',
+  lines: ['올 한 해도 정말 수고 많았뿌.', '뭘 고르든 셰프 람따뚜이가 정성껏 만들어 주겠뿌.', '따뜻하고 배부른 크리스마스 보내뿌!'],
+  from: '노지마루 식구들 일동',
+}
 export const penguins = ['cast/penguin-scarf.webp', 'cast/penguin-bow.webp']
 
 export const courses: Course[] = [
@@ -103,7 +107,6 @@ export const courses: Course[] = [
         says: ['메리 쿠리스마스 / 쿠우우우우우우우우우우우우!'],
       },
     ],
-    cheer: '우리도 그거 고르려고 했뿌!',
     dishes: [
       { id: 'aglio', ko: '알리오 올리오', en: 'Aglio e Olio', note: '15분이면 만들 수 있는 클래식 파스타', paper: PINE },
       { id: 'toowoomba', ko: '투움바 파스타', en: 'Toowoomba Pasta', note: '또 돌아온 람따뚜이 키친 특별 메뉴!', paper: SKY },
@@ -125,7 +128,6 @@ export const courses: Course[] = [
       },
       { name: '오합지졸', still: 'cast/meerkats.webp', model: 'models/meerkat.glb', alt: '제각각 딴 데를 보는 미어캣 다섯 마리', crowd: 5 },
     ],
-    cheer: '국물 한 입에 3초 그쳤다가 다시 우는 중이뿌',
     dishes: [
       { id: 'galbijjim', ko: '갈비찜', en: 'Galbijjim', note: '제일 오래 걸리는 메뉴. 그래도 고르면 한뿌.', paper: HONEY },
       { id: 'kimchijjigae', ko: '김치찌개', en: 'Kimchi Jjigae', note: '전골처럼 오랜시간 자글자글 졸인 삼겹살 가득 김치찌개', paper: MINT },
@@ -146,7 +148,6 @@ export const courses: Course[] = [
         says: ['메뉴 만들어도 / 여기 없는거 / 고를것같붱'],
       },
     ],
-    cheer: '…훌륭한 선택이뿌',
     dishes: [
       { id: 'kimchirice', ko: '김치볶음밥', en: 'Kimchi Fried Rice', note: '마법의 백색가루 미원은 조금만 넣을께요', paper: MINT },
       { id: 'eggrice', ko: '계란볶음밥', en: 'Egg Fried Rice', note: '계란은 인당 세 알. 협상 가능하뿌.', paper: BERRY },
@@ -157,9 +158,23 @@ export const courses: Course[] = [
     id: 'pan',
     title: 'PAN',
     ink: 'red',
-    hosts: [{ name: '피피새', still: 'cast/pipi.webp', model: 'models/pipi.glb', alt: '고개를 갸웃거리는 노란 피피새', yaw: -0.36 }],
-    idle: '피피새, 계란말이에 대해서는 노코멘트뿌',
-    cheer: '…못 본 걸로 하겠뿌',
+    hosts: [
+      {
+        name: '피피새',
+        still: 'cast/pipi.webp',
+        model: 'models/pipi.glb',
+        alt: '고개를 갸웃거리며 칭찬만 하는 노란 피피새',
+        yaw: -0.36,
+        says: [
+          '뭘 골라도 / 다 맛있피피!',
+          '오늘도 / 너무 예쁘피피!',
+          '와아~ / 팬케익이다! / 벌써 행복하피피!',
+          '셰프님 요리는 / 세계 최고피피!',
+          '괜찮아, / 다 잘될거피피!',
+          '크리스마스에 / 다 같이 있어서 / 너무 좋피피!',
+        ],
+      },
+    ],
     dishes: [
       { id: 'pancake', ko: '팬케익', en: 'Pancake', note: '이거 믹스에 물만 넣으면 되는거 맞나요', paper: PINE },
       { id: 'eggroll', ko: '계란말이', en: 'Korean Egg Roll', note: '냉장고에 계란이 넘칠땐… 동결건조 대파가 아직 많이 남아있을때…', paper: BERRY },

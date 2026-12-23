@@ -3,7 +3,7 @@ import { giftBox } from './props'
 import { createRig } from './rig'
 import { loadModel, normalise, studioEnvironment, studioLights } from './studio'
 
-/** Fraction of the canvas height the model fills; the rest is room to float and hop. */
+/** Fraction of the canvas height the model fills; the rest is room to float. */
 export const FILL = 0.74
 
 const VIEW = 2 / FILL
@@ -200,7 +200,6 @@ export async function mountStage(canvas: HTMLCanvasElement, url: string, opts: {
   io.observe(canvas)
 
   return {
-    hop: () => cast.forEach(({ rig }, i) => rig.hop(i * 0.13)),
     dispose() {
       events.abort()
       ro.disconnect()

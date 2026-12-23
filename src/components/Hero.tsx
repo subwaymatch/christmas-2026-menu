@@ -2,7 +2,7 @@ import { dishById } from '../data/menu'
 import { Family } from './Family'
 import { Stamp } from './Stamp'
 
-export function Hero({ cheer }: { cheer: number }) {
+export function Hero() {
   return (
     <header className="hero ink-red">
       <h1>
@@ -11,7 +11,7 @@ export function Hero({ cheer }: { cheer: number }) {
         <span className="hero__title">성탄특선</span>
       </h1>
       <div className="hero__frame" aria-hidden="true" />
-      <Family cheer={cheer}>
+      <Family>
         <p className="aside">천천히 골라보시뿌</p>
       </Family>
       <Stamp dish={dishById('galbijjim')!} className="hero__stamp hero__stamp--a" />

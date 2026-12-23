@@ -1,6 +1,6 @@
 # 노지마루 성탄특선 2026
 
-A one-page Christmas menu. She taps the dishes she wants and sends the order to the chef.
+A one-page Christmas menu to look through: thirteen dishes, their hosts, and a greeting at the end.
 
 ## Run it
 
@@ -23,7 +23,7 @@ Without it, KakaoTalk shows the link but not the cover picture.
 
 | What | Where |
 | --- | --- |
-| Dishes, lines, captions, which animal hosts which course | `src/data/menu.ts` |
+| Dishes, what the animals say, who hosts which course, the greeting | `src/data/menu.ts` |
 | Stamps, animals, 3D models | `public/dishes`, `public/cast`, `public/models` |
 | Colours and layout (`--max` is the widest the page gets) | `src/styles.css` |
 | How the 3D animals move | `src/three/rig.ts` |
@@ -33,9 +33,6 @@ breaks it into pieces.
 
 An animal with a `model` floats in 3D. One without floats as a cut-out picture. To upgrade one, add its GLB to
 `public/models` and a `model` line in `menu.ts`.
-
-How the order reaches the chef: on a phone, the button opens the share sheet. On a computer, it copies the order to
-paste. Nothing is stored on a server; her picks are remembered only in her browser.
 
 ## The 3D animals
 
@@ -62,5 +59,5 @@ and the penguins are still pictures. 붱이, 마멋 and 피카 had a stray secon
    node tools/optimize-glb.mjs model.glb public/models/name.glb 0.03 0.001 1024 1.1 tools/rigs/name.json
    ```
 
-A model without a rig file still floats, sways and hops. Everything stands still for people who ask their device for
+A model without a rig file still floats and sways. Everything stands still for people who ask their device for
 less motion.

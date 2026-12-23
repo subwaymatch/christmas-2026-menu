@@ -96,7 +96,7 @@ export type Senses = { x: number; y: number; watching: boolean; dragging: boolea
 
 /**
  * Brings a figure to life. Rigged models (tools/rig.mjs) have named bones and move part by
- * part; a model without bones still floats, sways, hops and squashes.
+ * part; a model without bones still floats and sways.
  */
 export function createRig(root: THREE.Object3D, seed = 0) {
   const bone = (name: string) => root.getObjectByName(name)
@@ -126,7 +126,7 @@ export function createRig(root: THREE.Object3D, seed = 0) {
   const cry = weep && head && traits.tears ? createTears(head, traits.tears) : undefined
   const onion = weep && traits.onion ? giveOnion(bone('body')!, traits.onion) : undefined
 
-  const s = { spin: 0, spinV: 0, hop: 9, yaw: look[0], pitch: look[1], tilt: 0, flick: 0 }
+  const s = { spin: 0, spinV: 0, yaw: look[0], pitch: look[1], tilt: 0, flick: 0 }
   const chase = {
     yaw: spring(34, 8.5),
     pitch: spring(34, 9),
@@ -150,7 +150,6 @@ export function createRig(root: THREE.Object3D, seed = 0) {
   return {
     climbs: climb > 0,
     /** Little ones jump a beat after the grown-ups; `late` holds it back further. */
-    hop: (late = 0) => void (s.hop = -late - (pep > 1 ? 0.14 : 0)),
     drag: (dx: number) => {
       s.spin += dx
       s.spinV = dx * 40
@@ -159,7 +158,6 @@ export function createRig(root: THREE.Object3D, seed = 0) {
     update(t: number, dt: number, on: Senses) {
       const k = (t + seed * 7.3) * pep
       const live = on.still ? 0 : 1
-      const hop = Math.max((s.hop += dt), 0)
 
       if (!on.dragging) {
         s.spin += s.spinV * dt
@@ -171,18 +169,16 @@ export function createRig(root: THREE.Object3D, seed = 0) {
       // Two slow waves that never quite line up read as drifting, not looping.
       const up = climb && !on.still ? leap(t) : { level: 0, air: 0, squash: 0 }
       const drift = (climb ? 0 : live) * (Math.sin(k * 1.15) * 0.028 + Math.sin(k * 0.47 + 1) * 0.014)
-      const jump = live * Math.sin(Math.PI * Math.min(hop / 0.72, 1))
-      const squash = up.squash + live * (hop < 1.1 ? Math.sin(hop * 17) * Math.exp(-hop * 4.6) * 0.09 : 0)
-      const lift = drift + jump * 0.13 + up.air + up.level * LEDGE
+      const lift = drift + up.air + up.level * LEDGE
       const lag = lift - chase.lift(lift, dt)
-      root.scale.set(1 - squash * 0.6, 1 + squash, 1 - squash * 0.6)
+      root.scale.set(1 - up.squash * 0.6, 1 + up.squash, 1 - up.squash * 0.6)
       // Squashes towards the feet when there is something to stand on.
-      root.position.y = lift + (climb ? squash - 0.05 : 0)
+      root.position.y = lift + (climb ? up.squash - 0.05 : 0)
       if (climb) root.position.z = 0.5 - up.level * 0.86
       root.rotation.set(
         live * Math.sin(k * 0.8 + 2) * 0.028,
         s.spin + live * Math.sin(k * 0.42) * 0.08 + (head ? 0.08 : 0.22) * (on.watching ? on.x : 0),
-        live * Math.sin(k * 0.63) * 0.03 + jump * 0.05,
+        live * Math.sin(k * 0.63) * 0.03,
       )
       if (!head) return lift
 
@@ -217,7 +213,7 @@ export function createRig(root: THREE.Object3D, seed = 0) {
 
       pose(
         head,
-        turn * (pitch + breath * 0.012 - jump * 0.1) + chat * Math.sin(k * 4.7) * 0.06 + yes * 0.17 + sob * 0.11 - inhale * 0.13,
+        turn * (pitch + breath * 0.012) + chat * Math.sin(k * 4.7) * 0.06 + yes * 0.17 + sob * 0.11 - inhale * 0.13,
         turn * yaw + tall * Math.sin(p * 5.2) * 0.42,
         turn * tilt + chat * Math.sin(k * 2.3) * 0.07,
       )
@@ -253,16 +249,15 @@ export function createRig(root: THREE.Object3D, seed = 0) {
           a,
           live * Math.sin(k * 1.05 + i * 1.7) * 0.07,
           0,
-          greet && !i ? waving + 0.02 : (i ? 1 : -1) * (0.03 - droop + breath * 0.025 + jump * 0.3 + up.air * 1.3 + flap - lag * 0.8),
+          greet && !i ? waving + 0.02 : (i ? 1 : -1) * (0.03 - droop + breath * 0.025 + up.air * 1.3 + flap - lag * 0.8),
         ),
       )
       feet.forEach((o, i) => pose(o, live * Math.sin(k * 1.35 + i * 2.2) * 0.14 - lag * 1.5, 0, 0))
 
       const b = blink(dt, () => (twice = Math.random() > 0.75))
       const lash = (at: number) => (b > at && b < at + 0.2 ? Math.sin(((b - at) / 0.2) * Math.PI) ** 0.6 : 0)
-      // Squeezes its eyes shut at the top of a hop: the closest a grump gets to laughing.
       eyes.gaze.value.set(yaw * 0.35, -pitch * 0.5)
-      eyes.shut.value = live * Math.max(lash(0), twice ? lash(0.27) : 0, hop < 0.75 ? Math.min(jump * 1.6, 1) : 0)
+      eyes.shut.value = live * Math.max(lash(0), twice ? lash(0.27) : 0)
       return lift
     },
   }
