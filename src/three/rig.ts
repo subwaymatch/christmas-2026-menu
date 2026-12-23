@@ -250,13 +250,13 @@ export function createRig(root: THREE.Object3D, seed = 0) {
       const flap = reach * live * (Math.sin(k * 1.8) * 0.06 + (g < 1.1 ? Math.sin(g * 21) * Math.sin((g / 1.1) * Math.PI) * 0.26 : 0)) + chat * Math.sin(k * 5.3) * 0.16 + sob * 0.05
       // Hello, hello, hello, short rest. Only ever swings away from the head.
       const hello = (k * 0.3) % 1
-      const waving = greet * live * smoothstep(hello, 0, 0.08) * (1 - smoothstep(hello, 0.62, 0.72)) * (0.5 - 0.5 * Math.cos(k * 12)) * 0.42
+      const waving = greet * live * smoothstep(hello, 0, 0.08) * (1 - smoothstep(hello, 0.62, 0.72)) * (0.5 - 0.5 * Math.cos(k * 12)) * 0.3
       arms.forEach((a, i) =>
         pose(
           a,
           live * Math.sin(k * 1.05 + i * 1.7) * 0.07,
           0,
-          (i ? 1 : -1) * (0.03 - droop + breath * 0.025 + jump * 0.3 + up.air * 1.3 + flap - lag * 0.8) + (i ? 0 : waving),
+          greet && !i ? waving + 0.02 : (i ? 1 : -1) * (0.03 - droop + breath * 0.025 + jump * 0.3 + up.air * 1.3 + flap - lag * 0.8),
         ),
       )
       feet.forEach((o, i) => pose(o, live * Math.sin(k * 1.35 + i * 2.2) * 0.14 - lag * 1.5, 0, 0))

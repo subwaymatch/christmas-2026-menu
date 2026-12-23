@@ -12,6 +12,14 @@ function inEye({ at, r, tilt = 0 }, x, y) {
   return [(dx * c + dy * s) / r[0], (dy * c - dx * s) / r[1]]
 }
 
+/** The x of a border, given from bottom to top, at height y. */
+function follow(border, y) {
+  const up = border.findIndex((p) => p[1] > y)
+  if (up < 1) return border.at(up)[0]
+  const [[ax, ay], [bx, by]] = [border[up - 1], border[up]]
+  return ax + ((bx - ax) * (y - ay)) / (by - ay)
+}
+
 /** Distance to a bent line, and how far along it (0 to 1) the nearest point is. */
 function along(p, pts) {
   const seg = pts.slice(1).map((b, i) => Math.hypot(...b.map((v, k) => v - pts[i][k])))
@@ -64,8 +72,10 @@ export function rig(doc, spec, smooth) {
       const { d, t } = along(v, p.line)
       // `below` keeps an arm from tugging at a chin that hangs over it.
       const reach = p.below === undefined ? 1 : 1 - ease(p.below - (p.edge ?? 0.012), p.below + (p.edge ?? 0.012), v[1])
-      // `past` keeps a wing from tugging at the flank it lies against: only skin beyond this x belongs to it.
-      const beyond = p.past === undefined ? 1 : ease(Math.abs(p.past), Math.abs(p.past) + 0.014, v[0] * Math.sign(p.past))
+      // `past` keeps a wing from tugging at the flank it lies against: only skin beyond this x belongs to it. A list of
+      // [x, y] points draws a border instead, for a raised arm next to a cheek.
+      const border = Array.isArray(p.past) ? follow(p.past, v[1]) : p.past
+      const beyond = border === undefined ? 1 : ease(Math.abs(border), Math.abs(border) + (p.past.length ? 0.004 : 0.014), v[0] * Math.sign(border))
       const member = (1 - ease(p.r, p.r * 1.35, d)) * reach * beyond * (p.ahead === undefined ? 1 : ease(p.ahead, p.ahead + 0.014, v[2]))
       if (p.on === 'body') outside = Math.max(outside, member)
       pull[name] = member * ease(0, p.from ?? 0.4, t)
