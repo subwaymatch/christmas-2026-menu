@@ -13,7 +13,6 @@ export function Course({ course, flip }: { course: CourseData; flip: boolean }) 
         ))}
       </div>
       <div className="course__menu">
-        {course.line && <p className="course__line">{course.line}</p>}
         <ul>
           {course.dishes.map((d) => (
             <li key={d.id} className="dish">

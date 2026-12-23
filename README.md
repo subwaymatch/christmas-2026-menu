@@ -38,7 +38,8 @@ An animal with a `model` floats in 3D. One without floats as a cut-out picture. 
 
 They were made with Seed3D 3.0 on Kie.ai from a front and a back picture. The grumpy little chipmunk is the smiling one
 with a repainted face and redder fur. The meerkats are one model five times over,
-and the penguins are still pictures. 붱이, 마멋 and 피카 had a stray second pair of feet smoothed away, and 파랑새 and
+and the penguins are still pictures. 미지 and 소미 had a ball-shaped highlight
+pressed back into each eye, 붱이 and 마멋 had a stray second pair of feet smoothed away, and 파랑새 and
 피피새 got their tail feathers added, before step 1. To add another animal:
 
 1. Shrink the model. Seed3D files arrive at about 60 MB with flat colours; this gets one under 1 MB and bakes in soft

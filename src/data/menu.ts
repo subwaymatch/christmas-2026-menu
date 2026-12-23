@@ -8,8 +8,9 @@ export type Animal = {
   model?: string
   alt: string
   yaw?: number
-  /** Shown underneath. */
+  /** Shown underneath, in `tint` if there is one. */
   name?: string
+  tint?: string
   /** Speech bubble. Pieces between " / " pop up one after another. */
   says?: string[]
   /** This many copies of the model, all over the place. */
@@ -22,8 +23,6 @@ export type Course = {
   id: string
   title: string
   ink: 'red' | 'green'
-  /** Above the dishes. */
-  line?: string
   hosts: Animal[]
   dishes: Dish[]
 }
@@ -47,12 +46,14 @@ export const her: Animal = {
 }
 export const sunny: Animal = {
   name: '미지',
+  tint: '#a86125', // the fur, next to the belly
   still: 'cast/chipmunk-sunny.webp',
   model: 'models/chipmunk-sunny.glb',
   alt: '두 팔을 벌리고 방긋 웃는 아기 다람쥐',
 }
 export const grumpy: Animal = {
   name: '소미',
+  tint: '#9c4418',
   still: 'cast/chipmunk-grumpy.webp',
   model: 'models/chipmunk-grumpy.glb',
   alt: '부모님을 닮아 입이 삐죽 나온 아기 다람쥐',
@@ -78,7 +79,6 @@ export const courses: Course[] = [
     id: 'noodle',
     title: 'NOODLE',
     ink: 'green',
-    line: '후루룩 소리 크게 내도 되는 크리스마스',
     hosts: [
       {
         name: '파랑새',
@@ -110,7 +110,7 @@ export const courses: Course[] = [
     dishes: [
       { id: 'aglio', ko: '알리오 올리오', en: 'Aglio e Olio', note: '15분이면 만들 수 있는 클래식 파스타', paper: PINE },
       { id: 'toowoomba', ko: '투움바 파스타', en: 'Toowoomba Pasta', note: '또 돌아온 람따뚜이 키친 특별 메뉴!', paper: SKY },
-      { id: 'janchiguksu', ko: '잔치국수', en: 'Janchi Guksu', note: '며칠전 먹어서 안고를거 알지만... 일단 추가뿌', paper: BERRY },
+      { id: 'janchiguksu', ko: '잔치국수', en: 'Janchi Guksu', note: '며칠전 먹어서 안고를거 알지만... 일단 추가합니다', paper: BERRY },
     ],
   },
   {
