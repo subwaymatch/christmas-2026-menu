@@ -3,16 +3,13 @@ import { createTears, giveOnion, LEDGE } from './props'
 
 const { clamp, damp, smoothstep, randFloat, randFloatSpread } = THREE.MathUtils
 
-/** 쿠's routine: [start, seconds, from, to, how high]. 0 is the floor and 1 the top of the box. */
+/** 쿠's routine: [start, seconds, from, to, how high]. 0 is the floor and 1 the top of the box, where it likes to stay a while. */
 const LEAPS = [
-  [0.45, 0.4, 0, 0, 0.16],
-  [1.2, 0.62, 0, 1, 0.42],
-  [2.25, 0.42, 1, 1, 0.24],
-  [2.8, 0.42, 1, 1, 0.24],
-  [3.35, 0.42, 1, 1, 0.24],
-  [4.5, 0.58, 1, 0, 0.3],
+  [2.4, 0.62, 0, 1, 0.42],
+  [3.7, 0.42, 1, 1, 0.24],
+  [9.4, 0.58, 1, 0, 0.3],
 ]
-const ROUND = 5.5
+const ROUND = 12
 
 function leap(t: number) {
   const now = t % ROUND

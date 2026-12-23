@@ -24,7 +24,8 @@ export type Course = {
   ink: 'red' | 'green'
   line: string
   hosts: Animal[]
-  idle: string
+  /** Under the figures until a dish is picked, when `cheer` takes over. */
+  idle?: string
   cheer: string
   dishes: Dish[]
 }
@@ -101,7 +102,6 @@ export const courses: Course[] = [
         says: ['메리 쿠리스마스 / 쿠우우우우우우우우우우우우!'],
       },
     ],
-    idle: '파랑새는 한 시간째 추억 얘기 중이뿌',
     cheer: '우리도 그거 고르려고 했뿌!',
     dishes: [
       { id: 'aglio', ko: '알리오 올리오', en: 'Aglio e Olio', note: '15분이면 만들 수 있는 클래식 파스타', paper: PINE },
@@ -125,7 +125,6 @@ export const courses: Course[] = [
       },
       { name: '오합지졸', still: 'cast/meerkats.webp', model: 'models/meerkat.glb', alt: '제각각 딴 데를 보는 미어캣 다섯 마리', crowd: 5 },
     ],
-    idle: '마멋은 오늘도 집이 그리워서 우는 중이뿌',
     cheer: '국물 한 입에 3초 그쳤다가 다시 우는 중이뿌',
     dishes: [
       { id: 'galbijjim', ko: '갈비찜', en: 'Galbijjim', note: '제일 오래 걸리는 메뉴. 그래도 고르면 한뿌.', paper: HONEY },
