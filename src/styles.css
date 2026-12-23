@@ -117,13 +117,12 @@ img { display: block; max-width: 100%; }
 .course__stage[data-hosts='crowd'] .floater .chatter { left: 82%; bottom: 58%; }
 .course__stage[data-hosts='crowd'] .is-crowd { width: 100%; margin: 3% 0 0; }
 .course__menu { padding-top: 14px; }
-.dish { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 14px; width: calc(100% + 2 * var(--g)); margin-inline: calc(-1 * var(--g)); padding: 20px var(--g); }
-.dish::after { content: ''; position: absolute; left: var(--g); right: var(--g); bottom: 0; height: 1px; background: var(--ink); }
-.dish:last-child::after { display: none; }
+.course__menu ul { display: grid; gap: 22px; }
+.dish { display: flex; align-items: center; justify-content: space-between; gap: 14px; width: calc(100% + 2 * var(--g)); margin-inline: calc(-1 * var(--g)); padding: 20px var(--g); }
 .dish__text { flex: 1; --lift: clamp(9px, calc(1.15 * var(--u)), 14px); } /* tucks the English name under the Korean one; the note stays put */
 .dish__ko { font: 400 clamp(38px, calc(11.4 * var(--u)), 60px) / 1 var(--display); }
 .dish__en { font: 900 15px/1.3 var(--latin); margin-top: calc(7px - var(--lift)); }
-.dish__note { margin-top: calc(5px + var(--lift)); font-size: 16px; line-height: 1.45; max-width: 25em; }
+.dish__note { margin-top: calc(5px + var(--lift)); padding-right: clamp(10px, calc(4 * var(--u)), 40px); font-size: 16px; line-height: 1.45; max-width: 27em; }
 .dish .stamp { width: clamp(96px, calc(27 * var(--u)), 128px); rotate: 3deg; }
 .dish:nth-child(2) .stamp { rotate: -4deg; }
 
@@ -173,12 +172,12 @@ img { display: block; max-width: 100%; }
   .course__stage .floater { width: min(calc(42 * var(--u)), 82svh); }
   .course__stage[data-hosts='2'] .floater { width: 70%; }
   .course__menu { grid-column: 2; padding-top: calc(2.6 * var(--u)); }
+  .course__menu ul { gap: 36px; }
   .is-flipped { grid-template-columns: minmax(0, 1.14fr) minmax(0, 0.86fr); }
   .is-flipped h2 { text-align: right; margin: 0 -0.03em 0 0; }
   .is-flipped .course__stage { grid-column: 2; grid-row: 2; }
   .is-flipped .course__menu { grid-column: 1; grid-row: 2; }
   .dish { width: calc(100% + 40px); margin-inline: -20px; padding: 26px 34px 26px 20px; }
-  .dish::after { left: 20px; right: 20px; }
   .dish__ko { font-size: clamp(56px, calc(6.3 * var(--u)), 104px); }
   .dish__en { font-size: 18px; }
   .dish__note { font-size: 18px; }
