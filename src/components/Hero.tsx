@@ -18,13 +18,13 @@ export function Hero() {
       <Stamp dish={dishById('pancake')!} className="hero__stamp hero__stamp--b" />
       <Stamp dish={dishById('toowoomba')!} className="hero__stamp hero__stamp--c" />
       <p className="hero__story">
-        기자가 노지마루 오너셰프, 람따뚜이에게 물었다.
+        올해는 미지와 소미가 고르는
         <br />
-        “올해는 메뉴가 왜 열세 개나 되죠?”
+        크리스마스 특선 메뉴!
         <br />
-        그는 모자를 고쳐 쓰며 말했다.
+        할라카푸! 마-미-무-마-무!
         <br />
-        <b>“그녀가 뭘 고를지 아직 모르거든요.”</b>
+        <b>알랄랄랄랄랄랄랄라!!!</b>
       </p>
     </header>
   )

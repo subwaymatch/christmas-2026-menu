@@ -69,7 +69,7 @@ export const pika: Animal = {
 /** The last word, next to 피카. */
 export const greeting = {
   title: '메리 쿠리스마스',
-  lines: ['올 한 해도 정말 수고 많았뿌.', '뭘 고르든 셰프 람따뚜이가 정성껏 만들어 주겠뿌.', '따뜻하고 배부른 크리스마스 보내뿌!'],
+  lines: ['노지마루는 고객 여러분의 성원에 힘입어', '내년부터 두개의 패밀리 브랜드를 확장할 예정입니다', '소미당과 미지당 많이 사랑해주세요'],
   from: '노지마루 식구들 일동',
 }
 export const penguins = ['cast/penguin-scarf.webp', 'cast/penguin-bow.webp']
