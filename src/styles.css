@@ -96,7 +96,8 @@ button { font: inherit; color: inherit; }
 .hero__word { grid-row: 1; font: 900 calc((calc(100 * var(--u)) - 2 * var(--g)) / 5.42) / 0.78 var(--latin); letter-spacing: -0.012em; margin-left: -0.045em; padding-top: 0.04em; white-space: nowrap; }
 .hero__frame { grid-row: 2; grid-column: 1; margin-top: calc(7 * var(--u)); border: 1px solid var(--ink); }
 .hero .family { grid-row: 2; grid-column: 1; z-index: 2; margin: calc(-3 * var(--u)) calc(-5 * var(--u)) 36px; }
-.hero__line { grid-row: 3; font: 300 clamp(20px, calc(5.6 * var(--u)), 30px) / 1.3 var(--text); margin-top: 26px; letter-spacing: -0.02em; }
+.hero .floater__name { color: var(--green); }
+.hero__line { grid-row: 3; font: 300 clamp(20px, calc(5.6 * var(--u)), 30px) / 1.3 var(--text); margin-top: 26px; padding-bottom: clamp(8px, calc(1.3 * var(--u)), 16px); letter-spacing: -0.02em; }
 .hero__title { grid-row: 4; font: 400 calc((calc(100 * var(--u)) - 2 * var(--g)) / 3.24) / 0.98 var(--display); margin-left: -0.02em; white-space: nowrap; }
 .hero__story { grid-row: 5; margin-top: 14px; font-size: clamp(16px, calc(4.3 * var(--u)), 19px); line-height: 1.55; letter-spacing: -0.01em; }
 .hero__stamp { position: absolute; z-index: 3; }
@@ -121,6 +122,7 @@ button { font: inherit; color: inherit; }
 .course__stage .aside { flex: 0 0 100%; padding: calc(clamp(17px, calc(4.8 * var(--u)), 23px) * 1.2 + 6px) 14px 12px; }
 .course__stage .aside:empty::after { content: '\a0'; } /* keeps the line free for `cheer` */
 .course__line { font-size: clamp(20px, calc(5.4 * var(--u)), 26px); line-height: 1.35; letter-spacing: -0.02em; margin: 24px 0 14px; }
+.course__menu > ul:first-child { margin-top: 14px; }
 .dish {
   position: relative; display: flex; align-items: center; justify-content: space-between; gap: 14px; width: calc(100% + 2 * var(--g)); margin-inline: calc(-1 * var(--g)); padding: 20px var(--g);
   border: 0; background: none; text-align: left; cursor: pointer; color: var(--ink); isolation: isolate; -webkit-tap-highlight-color: transparent;
@@ -225,6 +227,7 @@ li:nth-child(2) .dish[aria-pressed='true'] .stamp { rotate: 7deg; }
   .course__stage .aside { padding-inline: 20px; padding-bottom: 16px; }
   .course__menu { grid-column: 2; padding-top: calc(2.6 * var(--u)); }
   .course__line { margin: 0 0 calc(1.4 * var(--u)); font-size: calc(2 * var(--u)); }
+  .course__menu > ul:first-child { margin-top: 0; }
   .is-flipped { grid-template-columns: minmax(0, 1.14fr) minmax(0, 0.86fr); }
   .is-flipped h2 { text-align: right; margin: 0 -0.03em 0 0; }
   .is-flipped .course__stage { grid-column: 2; grid-row: 2; }

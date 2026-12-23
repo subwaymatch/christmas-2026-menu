@@ -22,7 +22,8 @@ export type Course = {
   id: string
   title: string
   ink: 'red' | 'green'
-  line: string
+  /** Above the dishes. */
+  line?: string
   hosts: Animal[]
   /** Under the figures until a dish is picked, when `cheer` takes over. */
   idle?: string
@@ -85,7 +86,7 @@ export const courses: Course[] = [
         says: [
           '파랑파랑~ / 크리스마스 메뉴를 보니, / 나홀로집에를 보며 / 우아하게 / 스파클링와인을 마시던 / 기억이 새록새록 / 나파랑~',
           '파랑파랑~ / 알리오 올리오라니, / 마늘밭에 불시착해서 / 사흘 동안 / 마늘 냄새가 나던 여름이 / 떠올라파랑~',
-          '파랑파랑~ / 어릴 땐 국수가 / 아주 긴 지렁이인 줄 알고 / 눈을 꼭 감고 / 삼켰던 기억이 / 나파랑~',
+          '파랑파랑~ / 어릴 땐 / 국수 한 가닥을 / 안 끊고 다 먹으면 / 하늘을 날 수 있다고 / 믿었던 기억이 / 나파랑~',
           '파랑파랑~ / 숙제를 채점하던 시절엔 / 빨간 펜을 물고 자다가 / 부리가 빨개진 적도 / 있었지파랑~',
           '파랑파랑~ / 눈사람 머리 위에서 / 캐럴을 부르다가 / 발이 얼어붙었던 / 크리스마스도 있었어파랑~',
           '파랑파랑~ / 투움바까지 날아갔다가 / 크림소스에 반해서 / 돌아온 게 / 엊그제 같아파랑~',
@@ -113,7 +114,6 @@ export const courses: Course[] = [
     id: 'stew',
     title: 'STEW',
     ink: 'red',
-    line: '밥 한 공기는 서비스, 두 공기도 서비스',
     hosts: [
       {
         name: '마멋',
@@ -137,7 +137,6 @@ export const courses: Course[] = [
     id: 'rice',
     title: 'RICE',
     ink: 'green',
-    line: '불맛은 셰프의 자존심입니다',
     hosts: [
       {
         name: '붱이',
@@ -147,7 +146,6 @@ export const courses: Course[] = [
         says: ['메뉴 만들어도 / 여기 없는거 / 고를것같붱'],
       },
     ],
-    idle: '붱이가 밥알 하나하나 지켜보는 중이뿌',
     cheer: '…훌륭한 선택이뿌',
     dishes: [
       { id: 'kimchirice', ko: '김치볶음밥', en: 'Kimchi Fried Rice', note: '마법의 백색가루 미원은 조금만 넣을께요', paper: MINT },
@@ -159,7 +157,6 @@ export const courses: Course[] = [
     id: 'pan',
     title: 'PAN',
     ink: 'red',
-    line: '프라이팬 하나로 어디까지 되나 봅시다',
     hosts: [{ name: '피피새', still: 'cast/pipi.webp', model: 'models/pipi.glb', alt: '고개를 갸웃거리는 노란 피피새', yaw: -0.36 }],
     idle: '피피새, 계란말이에 대해서는 노코멘트뿌',
     cheer: '…못 본 걸로 하겠뿌',

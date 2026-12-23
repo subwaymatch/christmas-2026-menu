@@ -20,7 +20,7 @@ export function Course({ course, flip, picks, onToggle }: Props) {
         <p className="aside" aria-live="polite">{chosen ? course.cheer : course.idle}</p>
       </div>
       <div className="course__menu">
-        <p className="course__line">{course.line}</p>
+        {course.line && <p className="course__line">{course.line}</p>}
         <ul>
           {course.dishes.map((d) => {
             const on = picks.includes(d.id)
