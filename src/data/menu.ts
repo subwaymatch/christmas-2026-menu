@@ -149,7 +149,7 @@ export const courses: Course[] = [
       },
     ],
     dishes: [
-      { id: 'kimchirice', ko: '김치볶음밥', en: 'Kimchi Fried Rice', note: '마법의 백색가루 미원은 조금만 넣을께요', paper: MINT },
+      { id: 'kimchirice', ko: '김치볶음밥', en: 'Kimchi Fried Rice', note: '안먹은지 오래돼서... 쿨타임 돌아왔나요?', paper: MINT },
       { id: 'eggrice', ko: '계란볶음밥', en: 'Egg Fried Rice', note: '계란은 인당 세 알. 협상 가능하뿌.', paper: BERRY },
       { id: 'thairice', ko: '태국식 볶음밥', en: 'Thai Fried Rice', note: '비행기표보다 훨씬 저렴하게 모십니다', paper: SKY },
     ],
