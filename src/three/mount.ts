@@ -2,7 +2,8 @@ import * as THREE from 'three'
 import { createRig } from './rig'
 import { addFelt, loadModel, normalise, studioEnvironment, studioLights } from './studio'
 
-export type StageInput = { mood: number }
+/** `turn` spins the model by that many radians and holds it there. */
+export type StageInput = { mood: number; turn?: number }
 
 /** Fraction of the canvas height the model fills; the rest is room to float and hop. */
 export const FILL = 0.74
@@ -75,6 +76,7 @@ export async function mountStage(canvas: HTMLCanvasElement, url: string, input: 
     last = now
     time += dt
     const lift = rig.update(time, dt, { mood: input.mood, x: look.x, y: look.y, dragging, still: calm.matches })
+    turntable.rotation.y = THREE.MathUtils.damp(turntable.rotation.y, opts.yaw + (input.turn ?? 0), 4, dt)
     const s = 1 - lift * 2.2
     shadow.scale.set(s, s, 1)
     ;(shadow.material as THREE.MeshBasicMaterial).opacity = 0.9 - lift * 3.5
