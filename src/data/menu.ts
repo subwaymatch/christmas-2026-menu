@@ -130,8 +130,8 @@ export const courses: Course[] = [
     ],
     dishes: [
       { id: 'galbijjim', ko: '갈비찜', en: 'Galbijjim', note: '인스턴트팟으로 두번째 도전합니다', paper: HONEY },
-      { id: 'kimchijjigae', ko: '김치찌개', en: 'Kimchi Jjigae', note: '전골처럼 오랜시간 자글자글 졸인 삼겹살 가득 김치찌개', paper: MINT },
-      { id: 'budaejjigae', ko: '부대찌개', en: 'Budae Jjigae', note: '부대찌개는 산마루에서만 먹나요?', paper: PINE },
+      { id: 'kimchijjigae', ko: '김치찌개', en: 'Kimchi Jjigae', note: '멸치육수코인으로 먹으면 둘이먹다 둘이 쓰러져도 모르는 김치찌개', paper: MINT },
+      { id: 'budaejjigae', ko: '부대찌개', en: 'Budae Jjigae', note: '라면사리랑 치즈 들어갑니다', paper: PINE },
       { id: 'dakbokkeumtang', ko: '닭볶음탕', en: 'Dakbokkeumtang', note: '감자까지 빨갛게 졸였뿌. 아래 사는 피피새한테는 비밀이뿌.', paper: SKY },
     ],
   },
