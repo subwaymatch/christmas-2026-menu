@@ -29,7 +29,7 @@ Without it, KakaoTalk shows the link but not the cover picture.
 | How the 3D animals move | `src/three/rig.ts` |
 
 Speech bubbles are the `says` lines in `menu.ts`. Each line is one thing an animal says, and ` / ` marks where the bubble
-breaks it into pieces.
+breaks it into pieces. The small button next to a name opens all of them at once.
 
 An animal with a `model` floats in 3D. One without floats as a cut-out picture. To upgrade one, add its GLB to
 `public/models` and a `model` line in `menu.ts`.
