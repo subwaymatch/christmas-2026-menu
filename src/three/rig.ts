@@ -212,7 +212,7 @@ export function createRig(root: THREE.Object3D, seed = 0) {
       const beat = (k * 0.36) % 1
       const sob = weep * live * (beat < 0.55 ? Math.sin((beat / 0.55) * Math.PI * 3) ** 2 * (1 - beat) : 0)
       const inhale = weep * live * (beat > 0.62 && beat < 0.86 ? Math.sin(((beat - 0.62) / 0.24) * Math.PI) : 0)
-      cry?.(live ? t : 0.4, sob)
+      cry?.(live ? t : 0.8)
       if (weep && jaw) jaw.position.y = rest.get(jaw)!.y - sob * 0.018 + live * Math.sin(k * 31) * 0.0022
       if (onion) onion.rotation.y = live * Math.sin(k * 1.9) * 0.5
       const p = lookout(dt)

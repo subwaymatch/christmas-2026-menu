@@ -1,47 +1,30 @@
 import * as THREE from 'three'
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js'
 
-let drop: THREE.SphereGeometry | undefined
-const water = () =>
-  new THREE.MeshStandardMaterial({ color: '#7fd0ff', emissive: '#2f8fd8', emissiveIntensity: 0.28, roughness: 0.06, transparent: true, opacity: 0.88 })
-
-/** Tears that well up, roll down both cheeks and fall. `paths` run from the eye to the jaw, relative to the head. */
+/** One tear per eye, taking turns: it wells up, rolls down the cheek and is gone. `paths` run from the eye to the jaw, relative to the head. */
 export function createTears(head: THREE.Object3D, paths: number[][]) {
-  const DROPS = 4
-  if (!drop) {
-    drop = new THREE.SphereGeometry(1, 20, 16)
-    const p = drop.attributes.position
-    for (let i = 0; i < p.count; i++) {
-      const y = p.getY(i)
-      const slim = y > 0 ? 1 - y * y * 0.86 : 1
-      p.setXYZ(i, p.getX(i) * slim, y > 0 ? y * 1.7 : y, p.getZ(i) * slim)
-    }
-    drop.computeVertexNormals()
+  const drop = new THREE.SphereGeometry(1, 24, 18)
+  const p = drop.attributes.position
+  for (let i = 0; i < p.count; i++) {
+    const y = p.getY(i)
+    const slim = y > 0 ? 1 - y * y * 0.86 : 1
+    p.setXYZ(i, p.getX(i) * slim, y > 0 ? y * 1.6 : y, p.getZ(i) * slim * 0.7)
   }
-  const wet = water()
-  const trail = water()
-  trail.opacity = 0.42
-  const sides = paths.map((flat, side) => {
+  drop.computeVertexNormals()
+  const water = new THREE.MeshStandardMaterial({ color: '#8ad4ff', emissive: '#2f8fd8', emissiveIntensity: 0.25, roughness: 0.15 })
+  const tears = paths.map((flat) => {
     const points = Array.from({ length: flat.length / 3 }, (_, i) => new THREE.Vector3().fromArray(flat, i * 3))
-    const curve = new THREE.CatmullRomCurve3(points)
-    head.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 24, 0.011, 8), trail))
-    const beads = Array.from({ length: DROPS }, () => new THREE.Mesh(drop, wet))
-    head.add(...beads)
-    return { curve, beads, out: side ? 1 : -1 }
+    const tear = new THREE.Mesh(drop, water)
+    head.add(tear)
+    return { tear, curve: new THREE.CatmullRomCurve3(points) }
   })
-  const at = new THREE.Vector3()
-  return (t: number, sob: number) => {
-    for (const { curve, beads, out } of sides)
-      beads.forEach((bead, i) => {
-        const age = (t * 0.42 + i / beads.length + (out > 0 ? 0.13 : 0)) % 1
-        const roll = Math.min(age / 0.62, 1)
-        const fall = Math.max(age - 0.62, 0) / 0.38
-        curve.getPoint(roll * roll * 0.5 + roll * 0.5, at)
-        bead.position.set(at.x + out * fall * 0.1, at.y - fall * fall * 0.62 + fall * 0.05, at.z + 0.008 + fall * 0.12)
-        const size = 0.03 * Math.min(age * 7, 1) * (1 - THREE.MathUtils.smoothstep(fall, 0.78, 1)) * (1 + sob * 0.25)
-        bead.scale.setScalar(Math.max(size, 1e-4))
-      })
-  }
+  return (t: number) =>
+    tears.forEach(({ tear, curve }, side) => {
+      const age = (t * 0.36 + side * 0.5) % 1
+      const roll = THREE.MathUtils.smoothstep(age, 0.22, 0.95)
+      curve.getPoint(0.2 + roll * 0.76, tear.position)
+      tear.scale.setScalar(Math.max(0.036 * THREE.MathUtils.smoothstep(age, 0, 0.22) * (1 - THREE.MathUtils.smoothstep(age, 0.84, 0.97)), 1e-4))
+    })
 }
 
 /** Whatever it takes to be sent home. `spot` is [x, y, z, size], relative to the body. */
