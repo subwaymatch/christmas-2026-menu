@@ -25,12 +25,23 @@ const HONEY = '#efb84a'
 
 export const chef: Animal = {
   still: 'cast/chipmunk-chef.webp',
-  model: 'models/chipmunk-seed3d.glb',
+  model: 'models/chipmunk-chef.glb',
   alt: '요리사 모자를 쓰고 초록 줄무늬 목도리를 두른 뾰로통한 다람쥐',
 }
 export const her: Animal = {
   still: 'cast/chipmunk-her.webp',
+  model: 'models/chipmunk-her.glb',
   alt: '빨간 털모자와 리본 목도리를 한 뾰로통한 다람쥐',
+}
+export const sunny: Animal = {
+  still: 'cast/chipmunk-sunny.webp',
+  model: 'models/chipmunk-sunny.glb',
+  alt: '두 팔을 벌리고 방긋 웃는 아기 다람쥐',
+}
+export const grumpy: Animal = {
+  still: 'cast/chipmunk-grumpy.webp',
+  model: 'models/chipmunk-grumpy.glb',
+  alt: '부모님을 닮아 입이 삐죽 나온 아기 다람쥐',
 }
 export const zebra: Animal = { still: 'cast/zebra.webp', alt: '등을 돌리고 선 얼룩말' }
 export const penguins = ['cast/penguin-scarf.webp', 'cast/penguin-bow.webp']
@@ -65,6 +76,7 @@ export const courses: Course[] = [
       { id: 'galbijjim', ko: '갈비찜', en: 'Galbijjim', note: '제일 오래 걸리는 메뉴. 그래도 고르시면 합니다.', paper: HONEY },
       { id: 'kimchijjigae', ko: '김치찌개', en: 'Kimchi Jjigae', note: '전골처럼 오랜시간 자글자글 졸인 삼겹살 가득 김치찌개', paper: MINT },
       { id: 'budaejjigae', ko: '부대찌개', en: 'Budae Jjigae', note: '부대찌개는 산마루에서만 먹나요?', paper: PINE },
+      { id: 'dakbokkeumtang', ko: '닭볶음탕', en: 'Dakbokkeumtang', note: '감자까지 빨갛게 졸였습니다. 아래 사는 병아리한테는 비밀이에요.', paper: SKY },
     ],
   },
   {

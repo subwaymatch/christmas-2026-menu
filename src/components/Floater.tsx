@@ -3,8 +3,6 @@ import { asset, type Animal } from '../data/menu'
 
 type Props = {
   animal: Animal
-  /** 0 = grumpy, 1 = delighted. Only sculpted models can change expression. */
-  mood?: number
   /** Bump this number to make the animal hop. */
   cheer?: number
   yaw?: number
@@ -13,18 +11,13 @@ type Props = {
 }
 
 /** An animal hanging in the air: a live 3D model when there is one, otherwise its cut-out. */
-export function Floater({ animal, mood = 0, cheer = 0, yaw = 0, seed = 0, className = '' }: Props) {
+export function Floater({ animal, cheer = 0, yaw = 0, seed = 0, className = '' }: Props) {
   const box = useRef<HTMLDivElement>(null)
   const canvas = useRef<HTMLCanvasElement>(null)
   const still = useRef<HTMLImageElement>(null)
-  const input = useRef({ mood })
   const stage = useRef<{ hop: () => void; dispose: () => void } | null>(null)
   const [live, setLive] = useState(false)
   const model = animal.model
-
-  useEffect(() => {
-    input.current.mood = mood
-  }, [mood])
 
   useEffect(() => {
     if (!model || !canvas.current) return
@@ -35,7 +28,7 @@ export function Floater({ animal, mood = 0, cheer = 0, yaw = 0, seed = 0, classN
         if (!e.isIntersecting) return
         near.disconnect()
         import('../three/mount')
-          .then(({ mountStage }) => (gone ? null : mountStage(canvas.current!, asset(model), input.current, { yaw, seed })))
+          .then(({ mountStage }) => (gone ? null : mountStage(canvas.current!, asset(model), { yaw, seed })))
           .then((s) => {
             if (!s) return
             if (gone) return s.dispose()

@@ -1,15 +1,18 @@
-// Shrinks a GLB for the web: node tools/optimize-glb.mjs in.glb out.glb [ratio] [error] [textureSize] [shade]
+// Shrinks a GLB for the web: node tools/optimize-glb.mjs in.glb out.glb [ratio] [error] [textureSize] [shade] [rig.json]
 // shade (0 to 1) bakes soft contact shadows into the vertex colours; image-to-3D models come out flat without it.
+// rig.json (see rig.mjs) adds bones and eyelids so the figure can move.
 import { NodeIO } from '@gltf-transform/core'
 import { ALL_EXTENSIONS, KHRMaterialsSpecular } from '@gltf-transform/extensions'
 import { dedup, meshopt, prune, simplifyPrimitive, textureCompress, weldPrimitive } from '@gltf-transform/functions'
 import { MeshoptDecoder, MeshoptEncoder, MeshoptSimplifier } from 'meshoptimizer'
 import sharp from 'sharp'
-import { statSync } from 'node:fs'
+import { readFileSync, statSync } from 'node:fs'
 import { BufferAttribute, BufferGeometry, DoubleSide, Ray, Vector3 } from 'three'
 import { MeshBVH } from 'three-mesh-bvh'
+import { remember, repack } from './repack.mjs'
+import { rig } from './rig.mjs'
 
-const [src, out, ratio = '0.3', error = '0.0004', size = '1024', shade = '0'] = process.argv.slice(2)
+const [src, out, ratio = '0.3', error = '0.0004', size = '1024', shade = '0', spec] = process.argv.slice(2)
 await Promise.all([MeshoptEncoder.ready, MeshoptDecoder.ready, MeshoptSimplifier.ready])
 const io = new NodeIO()
   .registerExtensions(ALL_EXTENSIONS)
@@ -18,6 +21,7 @@ const doc = await io.read(src)
 const count = () =>
   doc.getRoot().listMeshes().flatMap((m) => m.listPrimitives()).reduce((n, p) => n + p.getIndices().getCount() / 3, 0)
 const before = count()
+let dense
 await doc.transform(
   dedup(),
   (d) => {
@@ -25,12 +29,15 @@ await doc.transform(
       weldPrimitive(p)
       // Stripes and soft shade live in the vertex colours, so clothes keep every vertex.
       if (/knit|cloth/.test(p.getMaterial()?.getName() ?? '') || p.listTargets().length) continue
+      if (+shade) dense = remember(p)
       simplifyPrimitive(p, { simplifier: MeshoptSimplifier, ratio: +ratio, error: +error })
     }
   },
   (d) => +shade && bakeShade(d, +shade),
   (d) => +shade && deepen(d),
+  (d) => +shade && repack(d, +size, dense),
   prune(),
+  (d) => spec && rig(d, JSON.parse(readFileSync(spec, 'utf8')), smooth),
   textureCompress({ encoder: sharp, targetFormat: 'webp', resize: [+size, +size], quality: 86 }),
   meshopt({ encoder: MeshoptEncoder, level: 'high', quantizePosition: 14, quantizeNormal: 10, quantizeColor: 12 }),
 )
@@ -83,7 +90,7 @@ function bakeShade(d, amount) {
 }
 
 /** Averages values along edges. Vertices split by texture seams share one value, so seams stay invisible. */
-function smooth(values, pos, tris, rounds) {
+function smooth(values, pos, tris, rounds, shared = 'max') {
   const ids = new Map()
   const id = Uint32Array.from(values, (_, i) => {
     const key = pos.getElement(i, []).map((v) => v.toFixed(5)).join()
@@ -91,7 +98,8 @@ function smooth(values, pos, tris, rounds) {
     return ids.get(key)
   })
   let v = new Float32Array(ids.size)
-  id.forEach((k, i) => (v[k] = Math.max(v[k], values[i])))
+  if (shared === 'max') id.forEach((k, i) => (v[k] = Math.max(v[k], values[i])))
+  else id.forEach((k, i) => (v[k] = values[i]))
   for (let r = 0; r < rounds; r++) {
     const sum = v.map((x) => x * 2)
     const n = new Float32Array(v.length).fill(2)

@@ -1,8 +1,8 @@
-import { chef, dishById, her } from '../data/menu'
-import { Floater } from './Floater'
+import { dishById } from '../data/menu'
+import { Family } from './Family'
 import { Stamp } from './Stamp'
 
-export function Hero({ mood, cheer }: { mood: number; cheer: number }) {
+export function Hero({ cheer }: { cheer: number }) {
   return (
     <header className="hero ink-red">
       <h1>
@@ -11,18 +11,16 @@ export function Hero({ mood, cheer }: { mood: number; cheer: number }) {
         <span className="hero__title">성탄특선</span>
       </h1>
       <div className="hero__frame" aria-hidden="true" />
-      <div className="hero__pair">
-        <Floater animal={chef} mood={mood} cheer={cheer} yaw={0.16} seed={0.2} />
-        <Floater animal={her} cheer={cheer} seed={1.7} />
+      <Family cheer={cheer}>
         <p className="aside">천천히 골라보시뿌</p>
-      </div>
+      </Family>
       <Stamp dish={dishById('galbijjim')!} className="hero__stamp hero__stamp--a" />
       <Stamp dish={dishById('pancake')!} className="hero__stamp hero__stamp--b" />
       <Stamp dish={dishById('toowoomba')!} className="hero__stamp hero__stamp--c" />
       <p className="hero__story">
         기자가 노지마루 오너셰프, 람따뚜이에게 물었다.
         <br />
-        “올해는 메뉴가 왜 열두 개나 되죠?”
+        “올해는 메뉴가 왜 열세 개나 되죠?”
         <br />
         그는 모자를 고쳐 쓰며 말했다.
         <br />

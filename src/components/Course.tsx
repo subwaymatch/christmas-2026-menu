@@ -15,7 +15,7 @@ export function Course({ course, flip, picks, onToggle }: Props) {
       <div className="course__stage" data-hosts={course.hosts.length}>
         <div className="course__frame" aria-hidden="true" />
         {course.hosts.map((h, i) => (
-          <Floater key={h.still} animal={h} cheer={cheer} mood={chosen ? 1 : 0} seed={i * 1.3 + course.title.length} />
+          <Floater key={h.still} animal={h} cheer={cheer} seed={i * 1.3 + course.title.length} />
         ))}
         <p className="aside" aria-live="polite">{chosen ? course.cheer : course.idle}</p>
       </div>

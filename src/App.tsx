@@ -44,7 +44,7 @@ export function App() {
   return (
     <>
       <main>
-        <Hero cheer={cheer} mood={Math.min(picks.length / 3, 1)} />
+        <Hero cheer={cheer} />
         {courses.map((c, i) => (
           <Course key={c.id} course={c} flip={i % 2 === 1} picks={picks} onToggle={toggle} />
         ))}

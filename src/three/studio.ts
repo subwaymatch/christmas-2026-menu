@@ -1,6 +1,7 @@
 import * as THREE from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js'
+import { clone } from 'three/addons/utils/SkeletonUtils.js'
 
 const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder)
 const cache = new Map<string, Promise<THREE.Group>>()
@@ -13,7 +14,7 @@ export function loadModel(url: string) {
     hit.catch(() => cache.delete(url))
     cache.set(url, hit)
   }
-  return hit.then((s) => s.clone(true))
+  return hit.then((s) => clone(s) as THREE.Group)
 }
 
 /** A white photo studio: big warm softbox above, cool fill, bright floor bounce. */
@@ -72,47 +73,11 @@ export function normalise(model: THREE.Object3D, height = 1) {
   model.position.sub(mid)
   model.traverse((o) => {
     const m = o as THREE.Mesh
-    if (m.isMesh) m.castShadow = m.receiveShadow = true
+    if (!m.isMesh) return
+    m.castShadow = m.receiveShadow = true
+    m.frustumCulled = false // bones move the skin outside its original bounds
   })
   const out = new THREE.Group()
   out.add(wrap)
   return out
-}
-
-/** Short-pile felt: grain in object space, so sculpted meshes need no textures. */
-export function addFelt(model: THREE.Object3D) {
-  model.traverse((o) => {
-    const mat = (o as THREE.Mesh).material as THREE.MeshStandardMaterial | undefined
-    if (!mat || (mat.name !== 'fur' && mat.name !== 'cloth') || mat.userData.felt) return
-    mat.userData.felt = true
-    const amount = mat.name === 'fur' ? 0.16 : 0.08
-    mat.onBeforeCompile = (s) => {
-      s.vertexShader = s.vertexShader
-        .replace('#include <common>', '#include <common>\nvarying vec3 vFelt;')
-        .replace('#include <begin_vertex>', '#include <begin_vertex>\nvFelt = position;')
-      s.fragmentShader = s.fragmentShader
-        .replace(
-          '#include <common>',
-          `#include <common>
-          varying vec3 vFelt;
-          float h31(vec3 p){ p = fract(p * .1031); p += dot(p, p.zyx + 31.32); return fract((p.x + p.y) * p.z); }
-          float n3(vec3 p){ vec3 i = floor(p), f = fract(p); f = f*f*(3.-2.*f);
-            return mix(mix(mix(h31(i),h31(i+vec3(1,0,0)),f.x),mix(h31(i+vec3(0,1,0)),h31(i+vec3(1,1,0)),f.x),f.y),
-                       mix(mix(h31(i+vec3(0,0,1)),h31(i+vec3(1,0,1)),f.x),mix(h31(i+vec3(0,1,1)),h31(i+vec3(1,1,1)),f.x),f.y),f.z); }
-          float pile(vec3 p){ return n3(p * vec3(46., 17., 46.)) * .55 + n3(p * vec3(95., 34., 95.)) * .45; }`,
-        )
-        .replace(
-          '#include <normal_fragment_maps>',
-          `#include <normal_fragment_maps>
-          vec3 fq = vFelt * FELT_SCALE; float e = .009;
-          float f0 = pile(fq);
-          vec3 fg = vec3(pile(fq + vec3(e,0,0)) - f0, pile(fq + vec3(0,e,0)) - f0, pile(fq + vec3(0,0,e)) - f0) / e;
-          float near = clamp(1. - length(fwidth(fq)) * 14., 0., 1.);
-          normal = normalize(normal - (normalMatrixF * fg) * ${(amount * 0.02).toFixed(4)} * near);
-          diffuseColor.rgb *= 1. + (f0 - .5) * ${amount.toFixed(2)} * near;`,
-        )
-        .replace('void main() {', 'uniform mat3 normalMatrix;\n#define normalMatrixF normalMatrix\n#define FELT_SCALE 1.\nvoid main() {')
-    }
-    mat.needsUpdate = true
-  })
 }

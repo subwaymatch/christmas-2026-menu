@@ -1,5 +1,6 @@
 import { useState, type Ref } from 'react'
-import { asset, chef, dishById, her, penguins, zebra } from '../data/menu'
+import { asset, dishById, penguins, zebra } from '../data/menu'
+import { Family } from './Family'
 import { Floater } from './Floater'
 import { Postmark, Stamp } from './Stamp'
 
@@ -22,11 +23,10 @@ const FLOCK = Array.from({ length: 16 }, (_, i) => ({
 }))
 
 export function Order({ picks, onRemove, cheer, ref }: Props) {
-  const [memo, setMemo] = useState('')
   const [sent, setSent] = useState<Sent>(null)
   const [party, setParty] = useState(0)
   const chosen = picks.map((id) => dishById(id)!)
-  const letter = ['노지마루 성탄특선 주문서', ...chosen.map((d) => `· ${d.ko}`), ...(memo.trim() ? ['', `“${memo.trim()}”`] : [])].join('\n')
+  const letter = ['노지마루 성탄특선 주문서', ...chosen.map((d) => `· ${d.ko}`)].join('\n')
 
   const send = async () => {
     let how: Sent = null
@@ -49,9 +49,9 @@ export function Order({ picks, onRemove, cheer, ref }: Props) {
     setSent(how)
     setParty((n) => n + 1)
   }
-  const edit = (fn: () => void) => {
+  const remove = (id: string) => {
     setSent(null)
-    fn()
+    onRemove(id)
   }
 
   return (
@@ -88,34 +88,22 @@ export function Order({ picks, onRemove, cheer, ref }: Props) {
                 {chosen.map((d) => (
                   <li key={d.id}>
                     <span>{d.ko}</span>
-                    <button type="button" onClick={() => edit(() => onRemove(d.id))} aria-label={`${d.ko} 빼기`}>
+                    <button type="button" onClick={() => remove(d.id)} aria-label={`${d.ko} 빼기`}>
                       빼기
                     </button>
                   </li>
                 ))}
               </ul>
-              <label htmlFor="memo">셰프에게 한마디</label>
-              <textarea
-                id="memo"
-                rows={2}
-                maxLength={200}
-                value={memo}
-                placeholder="예: 파는 많이, 설거지는 네가"
-                onChange={(e) => edit(() => setMemo(e.target.value))}
-              />
               <button className="button" type="submit">{sent ? '한 번 더 보내기' : '셰프에게 보내기'}</button>
             </div>
             <Postmark />
           </form>
-          <div className="order__pair">
-            <Floater animal={chef} mood={sent ? 1 : 0.35} cheer={party || cheer} yaw={0.16} seed={2.4} />
-            <Floater animal={her} cheer={party || cheer} seed={3.1} />
-          </div>
+          <Family cheer={party || cheer} seed={2.2} />
           <div className="order__receipt" role="status">
             {sent && (
               <>
                 <p>{RECEIPT[sent]}</p>
-                {sent === 'manual' ? <pre>{letter}</pre> : <p className="order__ps">표정은 이래도 둘 다 지금 아주 신났습니다.</p>}
+                {sent === 'manual' ? <pre>{letter}</pre> : <p className="order__ps">셋은 표정이 저래도, 넷 다 지금 아주 신났습니다.</p>}
               </>
             )}
           </div>
