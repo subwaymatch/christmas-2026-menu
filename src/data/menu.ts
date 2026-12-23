@@ -13,6 +13,8 @@ export type Animal = {
   tint?: string
   /** Speech bubble. Pieces between " / " pop up one after another. */
   says?: string[]
+  /** Where the bubbles come from, line by line: [% from the left, % from the bottom] of the picture. */
+  mouths?: [number, number][]
   /** This many copies of the model, all over the place. */
   crowd?: number
   /** Room to jump, as a share of its own picture. */
@@ -66,13 +68,15 @@ export const pika: Animal = {
   says: ['요리 레시피는 / 제 유튜브를 / 참고해주시피카! / 마음에 들면 / 좋댓구알 / 부탁드리피카!'],
 }
 
-/** The last word, next to 피카. */
+/** The last word, next to 피카. Words between *stars* are gone over with a marker. */
 export const greeting = {
   title: '메리 쿠리스마스',
-  lines: ['노지마루는 고객 여러분의 성원에 힘입어', '내년부터 두개의 패밀리 브랜드를 확장할 예정입니다', '소미당과 미지당 많이 사랑해주세요'],
+  lines: ['노지마루는 고객 여러분의 성원에 힘입어', '내년부터 두개의 패밀리 브랜드를 확장할 예정입니다', '*소미당*과 *미지당* 많이 사랑해주세요'],
   from: '노지마루 식구들 일동',
 }
+/** The ones with the red scarf call it out, the ones with the bow tie answer. */
 export const penguins = ['cast/penguin-scarf.webp', 'cast/penguin-bow.webp']
+export const chant = '마-미-무-마-무'
 
 export const courses: Course[] = [
   {
@@ -126,7 +130,22 @@ export const courses: Course[] = [
         yaw: 0.16,
         says: ['양파 다 까면 / 집에 보내주시멋?', '집에 보내주시멋...', '흑흑... / Mahomet에 / 돌아가고 싶멋...'],
       },
-      { name: '오합지졸', still: 'cast/meerkats.webp', model: 'models/meerkat.glb', alt: '제각각 딴 데를 보는 미어캣 다섯 마리', crowd: 5 },
+      {
+        name: '오합지졸',
+        still: 'cast/meerkats.webp',
+        model: 'models/meerkat.glb',
+        alt: '제각각 딴 데를 보는 미어캣 다섯 마리',
+        crowd: 5,
+        // One line each. The fourth comes from the one who stands with its back to everybody.
+        says: [
+          '어... / 이렇게 많은 메뉴가 / 다 요리 가능하캣?',
+          '어... / 저희도 / 먹고 싶캣',
+          '어... / 가족이 / 늘어났캣',
+          '어... / 다들 / 어디 보고 있캣?',
+          '어... / 근데 / 누가 대장이캣?',
+        ],
+        mouths: [[35, 84], [86, 77], [14, 76], [66, 82], [50, 73]],
+      },
     ],
     dishes: [
       { id: 'galbijjim', ko: '갈비찜', en: 'Galbijjim', note: '인스턴트팟으로 두번째 도전', paper: HONEY },

@@ -12,7 +12,7 @@ export function Hero() {
       </h1>
       <div className="hero__frame" aria-hidden="true" />
       <Family>
-        <p className="aside">천천히 골라보시뿌</p>
+        <p className="aside">쏘미지 뭐먹고싶어?</p>
       </Family>
       <Stamp dish={dishById('galbijjim')!} className="hero__stamp hero__stamp--a" />
       <Stamp dish={dishById('pancake')!} className="hero__stamp hero__stamp--b" />
