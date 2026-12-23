@@ -150,8 +150,8 @@ export const courses: Course[] = [
     ],
     dishes: [
       { id: 'kimchirice', ko: '김치볶음밥', en: 'Kimchi Fried Rice', note: '안먹은지 오래돼서... 쿨타임 돌아왔나요?', paper: MINT },
-      { id: 'eggrice', ko: '계란볶음밥', en: 'Egg Fried Rice', note: '계란은 인당 세 알. 협상 가능하뿌.', paper: BERRY },
-      { id: 'thairice', ko: '태국식 볶음밥', en: 'Thai Fried Rice', note: '비행기표보다 훨씬 저렴하게 모십니다', paper: SKY },
+      { id: 'eggrice', ko: '계란볶음밥', en: 'Egg Fried Rice', note: '노지마루의 2026년 클래식으로 자리잡고 있는 메뉴', paper: BERRY },
+      { id: 'thairice', ko: '태국식 볶음밥', en: 'Thai Fried Rice', note: '태국에서 만났던 자객 아주머니 레시피 느낌으로...', paper: SKY },
     ],
   },
   {
@@ -176,7 +176,7 @@ export const courses: Course[] = [
       },
     ],
     dishes: [
-      { id: 'pancake', ko: '팬케익', en: 'Pancake', note: '이거 믹스에 물만 넣으면 되는거 맞나요', paper: PINE },
+      { id: 'pancake', ko: '팬케익', en: 'Pancake', note: '이틀에 한번은 먹고있지만... 크리스마스에도?', paper: PINE },
       { id: 'eggroll', ko: '계란말이', en: 'Korean Egg Roll', note: '냉장고에 계란이 넘칠땐… 동결건조 대파가 아직 많이 남아있을때…', paper: BERRY },
       { id: 'samgyeopsal', ko: '삼겹살', en: 'Pork Belly', note: '코스트코 삼겹살은 항상 옳다', paper: CREAM },
     ],
