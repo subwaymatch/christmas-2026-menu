@@ -1,4 +1,5 @@
 import type { Course as CourseData } from '../data/menu'
+import { Backdrop } from './Backdrop'
 import { Floater } from './Floater'
 import { Stamp } from './Stamp'
 
@@ -7,7 +8,7 @@ export function Course({ course, flip }: { course: CourseData; flip: boolean }) 
     <section className={`course ink-${course.ink} ${flip ? 'is-flipped' : ''}`} aria-labelledby={`${course.id}-title`}>
       <h2 id={`${course.id}-title`} lang="en">{course.title}</h2>
       <div className="course__stage" data-hosts={course.hosts.some((h) => h.crowd) ? 'crowd' : course.hosts.length}>
-        <div className="course__frame" aria-hidden="true" />
+        <Backdrop {...course.backdrop} />
         {course.hosts.map((h, i) => (
           <Floater key={h.still} animal={h} yaw={h.yaw} seed={i * 1.3 + course.title.length} />
         ))}

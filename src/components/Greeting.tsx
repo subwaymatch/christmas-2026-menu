@@ -2,11 +2,12 @@ import { greeting, pika } from '../data/menu'
 import { Floater } from './Floater'
 import { Flock } from './Flock'
 import { Marker } from './Marker'
+import { Marquee } from './Marquee'
 
 export function Greeting() {
   return (
     <section className="greeting" aria-labelledby="greeting-title">
-      <h2 id="greeting-title">{greeting.title}</h2>
+      <Marquee id="greeting-title" />
       <div className="greeting__card">
         <Floater animal={pika} seed={0.6} />
         <div className="greeting__words">

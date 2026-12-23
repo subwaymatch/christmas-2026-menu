@@ -128,7 +128,9 @@ img { display: block; max-width: 100%; }
 .course { position: relative; display: grid; padding: clamp(24px, calc(5 * var(--u)), 72px) var(--g) clamp(64px, calc(9 * var(--u)), 120px); color: var(--ink); overflow-x: clip; }
 .course h2 { grid-area: 1 / 1; font: 900 calc(21.1 * var(--u)) / 0.78 var(--latin); margin-left: -0.05em; padding-top: 0.05em; white-space: nowrap; }
 .course__stage { position: relative; display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-end; margin-top: calc(-9 * var(--u)); padding-bottom: calc(var(--tag) + 22px); z-index: 1; }
-.course__frame { position: absolute; inset: calc(13 * var(--u)) 0 0; border: 1px solid var(--ink); z-index: -1; }
+.course__frame { position: absolute; inset: calc(13 * var(--u)) 0 0; z-index: -1; }
+.course .floater__name { text-shadow: 0 0 5px var(--paper), 0 0 5px var(--paper), 0 0 9px var(--paper); }
+.course .floater__name .round:not(:hover) { background: var(--paper); }
 .course__stage .floater { width: min(calc(88 * var(--u)), 460px); }
 .course__stage[data-hosts='2'] .floater { width: 66%; margin-inline: -9%; }
 .course__stage[data-hosts='2'] .floater:nth-of-type(2) { width: 55%; margin-left: -6%; }
@@ -150,7 +152,11 @@ img { display: block; max-width: 100%; }
 
 /* ---------- greeting ---------- */
 .greeting { --ink: #fff; background: var(--green); color: #fff; padding: clamp(56px, calc(7 * var(--u)), 96px) calc(50% - var(--page) / 2 + var(--g)) calc(clamp(72px, calc(9 * var(--u)), 120px) + env(safe-area-inset-bottom)); overflow: clip; }
-.greeting h2 { font: 400 calc((calc(100 * var(--u)) - 2 * var(--g)) / 4.2) / 0.98 var(--display); text-align: center; }
+.marquee { display: flex; width: 100vw; margin-left: calc(50% - 50vw); font: 400 clamp(54px, calc(10.4 * var(--u)), 124px) / 1.1 var(--display); white-space: nowrap; }
+.marquee > span { flex: none; display: flex; animation: march 28s linear infinite; }
+.marquee > span > span { display: flex; align-items: center; }
+.marquee img { width: 1.25em; height: 1.25em; margin-inline: 0.34em; object-fit: contain; }
+@keyframes march { to { transform: translateX(-100%); } }
 .greeting .floater__shadow { background: radial-gradient(closest-side, rgb(4 40 20 / 0.5), rgb(4 40 20 / 0.18) 55%, transparent); }
 .greeting .speech { --ink: var(--green); }
 .greeting .chatter { background: var(--card); color: var(--green); border-color: var(--green); }
@@ -220,7 +226,6 @@ img { display: block; max-width: 100%; }
   .dish__note { font-size: 18px; }
   .dish .stamp { width: clamp(128px, calc(11.4 * var(--u)), 176px); --perf: 5px; }
 
-  .greeting h2 { font-size: calc((calc(100 * var(--u)) - 2 * var(--g)) / 6.9); }
   .greeting__card { grid-template-columns: auto minmax(0, max-content); justify-content: center; align-items: center; gap: calc(5 * var(--u)); margin-top: calc(4 * var(--u)); text-align: left; }
   .greeting .floater { width: calc(34 * var(--u)); }
   .greeting .flock { margin-top: calc(9 * var(--u)); }
@@ -229,4 +234,10 @@ img { display: block; max-width: 100%; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
+  /* The banner stands still, so all of it has to fit. */
+  .marquee, .marquee > span { width: auto; margin: 0; flex: 1; flex-wrap: wrap; justify-content: center; white-space: normal; text-align: center; font-size: clamp(34px, calc(6 * var(--u)), 72px); }
+  .marquee > span > span { flex: 0 0 100%; justify-content: center; }
+  .marquee > span + span, .marquee img { display: none; }
+  .greeting__card { margin-top: 130px; }
+  .greeting .chatter.is-calm { left: 50%; translate: -50%; }
 }

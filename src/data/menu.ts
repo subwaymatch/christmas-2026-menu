@@ -25,6 +25,8 @@ export type Course = {
   id: string
   title: string
   ink: 'red' | 'green'
+  /** Tabbied pattern behind the animals. The first color is the ground, 'transparent' lets the page show through. */
+  backdrop: { pattern: 'mixtape' | 'disque' | 'foliage' | 'pennantbox'; palette: string[]; seed: string }
   hosts: Animal[]
   dishes: Dish[]
 }
@@ -70,7 +72,7 @@ export const pika: Animal = {
 
 /** The last word, next to 피카. Words between *stars* are gone over with a marker. */
 export const greeting = {
-  title: '메리 쿠리스마스',
+  banner: ['메리 쿠리스마스', '미지당, 소미당 오픈소식을 전합니다'],
   lines: ['노지마루는 고객 여러분의 성원에 힘입어', '내년부터 두개의 패밀리 브랜드를 확장할 예정입니다', '*소미당*과 *미지당* 많이 사랑해주세요'],
   from: '노지마루 식구들 일동',
 }
@@ -83,6 +85,7 @@ export const courses: Course[] = [
     id: 'noodle',
     title: 'NOODLE',
     ink: 'green',
+    backdrop: { pattern: 'mixtape', palette: ['transparent', '#e6e0cf', '#eee9db', '#e9e3d3', '#f0ecdf', '#e2dbc8'], seed: 'noodle' },
     hosts: [
       {
         name: '파랑새',
@@ -93,12 +96,12 @@ export const courses: Course[] = [
         // Always starts with 파랑파랑~ and always about the old days.
         says: [
           '파랑파랑~ / 크리스마스 메뉴를 보니, / 나홀로집에를 보며 / 우아하게 / 스파클링와인을 마시던 / 기억이 새록새록 / 나파랑~',
-          '파랑파랑~ / 알리오 올리오라니, / 마늘밭에 불시착해서 / 사흘 동안 / 마늘 냄새가 나던 여름이 / 떠올라파랑~',
+          '파랑파랑~ / 알리오 올리오라니, / 마늘밭에 불시착해서 / 사흘 동안 / 마늘 냄새가 나던 여름이 / 떠오르파랑~',
           '파랑파랑~ / 어릴 땐 / 국수 한 가닥을 / 안 끊고 다 먹으면 / 하늘을 날 수 있다고 / 믿었던 기억이 / 나파랑~',
-          '파랑파랑~ / 숙제를 채점하던 시절엔 / 빨간 펜을 물고 자다가 / 부리가 빨개진 적도 / 있었지파랑~',
-          '파랑파랑~ / 눈사람 머리 위에서 / 캐럴을 부르다가 / 발이 얼어붙었던 / 크리스마스도 있었어파랑~',
-          '파랑파랑~ / 투움바까지 날아갔다가 / 크림소스에 반해서 / 돌아온 게 / 엊그제 같아파랑~',
-          '파랑파랑~ / 쿠를 처음 만난 날도 / 이렇게 추웠어. / 그때도 내가 / 먼저 말을 걸었지파랑~',
+          '파랑파랑~ / 숙제를 채점하던 시절엔 / 빨간 펜을 물고 자다가 / 부리가 빨개진 적도 / 있었파랑~',
+          '파랑파랑~ / 눈사람 머리 위에서 / 캐럴을 부르다가 / 발이 얼어붙었던 / 크리스마스도 있었파랑~',
+          '파랑파랑~ / 투움바까지 날아갔다가 / 크림소스에 반해서 / 돌아온 게 / 엊그제 같파랑~',
+          '파랑파랑~ / 쿠를 처음 만난 날도 / 이렇게 추웠어. / 그때도 내가 / 먼저 말을 걸었파랑~',
         ],
       },
       {
@@ -121,6 +124,7 @@ export const courses: Course[] = [
     id: 'stew',
     title: 'STEW',
     ink: 'red',
+    backdrop: { pattern: 'disque', palette: ['transparent', '#ece2d8', '#eadfd4', '#f0e7de', '#fcf9f5', '#e6d9cc'], seed: 'stew' },
     hosts: [
       {
         name: '마멋',
@@ -158,6 +162,7 @@ export const courses: Course[] = [
     id: 'rice',
     title: 'RICE',
     ink: 'green',
+    backdrop: { pattern: 'foliage', palette: ['transparent', '#e3e4d6', '#dcdecd', '#eaebdf', '#e0e0d0', '#d8dac8'], seed: 'rice' },
     hosts: [
       {
         name: '붱이',
@@ -177,6 +182,8 @@ export const courses: Course[] = [
     id: 'pan',
     title: 'PAN',
     ink: 'red',
+    // Its folded corners are painted in the ground color, so that one has to be the white of the page.
+    backdrop: { pattern: 'pennantbox', palette: ['#ffffff', '#f0e8d6', '#ebe1cb', '#f3ecdd', '#e8dec8', '#eee5d1'], seed: 'pan' },
     hosts: [
       {
         name: '피피새',
@@ -188,7 +195,7 @@ export const courses: Course[] = [
           '뭘 골라도 / 다 맛있피!',
           '오늘도 / 너무 예쁘피!',
           '와아~ / 팬케익이다! / 벌써 행복하피!',
-          '셰프님 요리는 / 세계 최고피!',
+          '남편람뿌 요리는 / 세계 최고피!',
           '괜찮아, / 다 잘될거피!',
           '크리스마스에 / 다 같이 있어서 / 너무 좋피!',
         ],

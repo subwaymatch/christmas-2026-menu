@@ -30,6 +30,11 @@ Without it, KakaoTalk shows the link but not the cover picture.
 
 Speech bubbles are the `says` lines in `menu.ts`. Each line is one thing an animal says, and ` / ` marks where the bubble
 breaks it into pieces. The small button next to a name opens all of them at once.
+In a group, `mouths` says where each line comes from. The penguins' song is `chant`.
+
+The patterns behind the animals are [Tabbied](https://tabbied.com/docs/) designs. Each section's `backdrop` in `menu.ts`
+holds its design, colors and seed; a new seed gives a new arrangement. A design not used yet also needs one import in
+`src/components/Backdrop.tsx`.
 
 An animal with a `model` floats in 3D. One without floats as a cut-out picture. To upgrade one, add its GLB to
 `public/models` and a `model` line in `menu.ts`.
