@@ -177,7 +177,7 @@ export const courses: Course[] = [
     ],
     dishes: [
       { id: 'pancake', ko: '팬케익', en: 'Pancake', note: '이틀에 한번은 먹고있지만... 크리스마스에도?', paper: PINE },
-      { id: 'eggroll', ko: '계란말이', en: 'Korean Egg Roll', note: '냉장고에 계란이 넘칠땐… 동결건조 대파가 아직 많이 남아있을때…', paper: BERRY },
+      { id: 'eggroll', ko: '계란말이', en: 'Korean Egg Roll', note: '노지마루 오프닝때부터 스테디셀러', paper: BERRY },
       { id: 'samgyeopsal', ko: '삼겹살', en: 'Pork Belly', note: '코스트코 삼겹살은 항상 옳다', paper: CREAM },
     ],
   },
