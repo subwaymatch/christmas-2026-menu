@@ -1,6 +1,6 @@
 import * as THREE from 'three'
 
-const { damp, randFloat, randFloatSpread } = THREE.MathUtils
+const { clamp, damp, smoothstep, randFloat, randFloatSpread } = THREE.MathUtils
 
 /** Chases a target with a little weight behind it, so ends overshoot and settle. */
 function spring(stiff: number, drag: number) {
@@ -28,6 +28,33 @@ function whim(first: number, min: number, max: number) {
   }
 }
 
+/** A figure's looks and temperament, written in its tools/rigs/*.json and carried inside the model. */
+type Traits = {
+  lid?: string
+  glints?: number[]
+  brows?: number[]
+  /** Tempo of everything it does. */
+  pep?: number
+  /** How far arms flap in greeting, hang down, and how far the tuft leans. */
+  reach?: number
+  droop?: number
+  tuft?: number
+  /** How freely the head turns; less for birds without a neck. */
+  turn?: number
+  /** Where it looks when nothing else is going on: [sideways, down]. */
+  look?: [number, number]
+  /** Never stops talking. The number is how far the beak closes, in radians. */
+  talk?: number
+  /** Nods along to somebody else's story. */
+  nod?: number
+  /** Sweeps its eyes slowly over everything. */
+  scan?: number
+  /** Its tummy rumbles. */
+  rumble?: number
+  /** Pops up tall to keep a lookout. */
+  peek?: number
+}
+
 export type Senses = { x: number; y: number; watching: boolean; dragging: boolean; still: boolean }
 
 /**
@@ -43,6 +70,7 @@ export function createRig(root: THREE.Object3D, seed = 0) {
   const head = bone('head')
   const hat = bone('hat')
   const nose = bone('nose')
+  const jaw = bone('jaw')
   const belly = bone('belly')
   const tail = bone('tail')
   const tailTip = bone('tail_tip')
@@ -51,15 +79,14 @@ export function createRig(root: THREE.Object3D, seed = 0) {
   const pair = (name: string) => [bone(name + '_L'), bone(name + '_R')] as const
   const [arms, ears, feet] = [pair('arm'), pair('ear'), pair('foot')]
 
-  let traits: { lid?: string; glints?: number[]; brows?: number[]; pep?: number; reach?: number; droop?: number; tuft?: number } = {}
+  let traits: Traits = {}
   root.traverse((o) => void (o.userData.lid && (traits = o.userData)))
   const pep = traits.pep ?? 1
-  const reach = traits.reach ?? 0
-  const [droop, tuft] = [traits.droop ?? 0, traits.tuft ?? 0]
+  const { reach = 0, droop = 0, tuft = 0, turn = 1, look = [0, 0], talk = 0, nod = 0, scan = 0, rumble = 0, peek = 0 } = traits
   const eyes = { shut: { value: 0 }, gaze: { value: new THREE.Vector2() } }
   if (traits.lid) addEyes(root, traits.lid, traits, eyes)
 
-  const s = { spin: 0, spinV: 0, hop: 9, yaw: 0, pitch: 0, tilt: 0, flick: 0 }
+  const s = { spin: 0, spinV: 0, hop: 9, yaw: look[0], pitch: look[1], tilt: 0, flick: 0 }
   const chase = {
     yaw: spring(34, 8.5),
     pitch: spring(34, 9),
@@ -76,6 +103,9 @@ export function createRig(root: THREE.Object3D, seed = 0) {
   const twitch = whim(2 + seed * 0.5, 3.5, 8)
   const flick = whim(1.5 + seed * 0.6, 2.5, 7)
   const wave = whim(1.2, 2.5, 5)
+  const agree = whim(1.5, 1.6, 3.4)
+  const growl = whim(2.4, 3.2, 6)
+  const lookout = whim(1.8, 3.5, 6.5)
   let twice = false
 
   return {
@@ -115,17 +145,36 @@ export function createRig(root: THREE.Object3D, seed = 0) {
       // Looks at the pointer while it moves; otherwise finds something of its own to look at.
       glance(dt, () => {
         const away = Math.random() > 0.35 ? 1 : 0
-        s.yaw = randFloatSpread(0.66) * away
-        s.pitch = randFloat(-0.12, 0.09) * away
+        s.yaw = look[0] + randFloatSpread(0.66) * away
+        s.pitch = look[1] + randFloat(-0.12, 0.09) * away
         s.tilt = randFloatSpread(0.2)
       })
+      if (scan) s.yaw = Math.sin(k * 0.62) * scan
       const yaw = chase.yaw(live * (on.watching ? on.x * 0.36 : s.yaw), dt)
       const pitch = chase.pitch(live * (on.watching ? -on.y * 0.17 : s.pitch), dt)
       const tilt = chase.tilt(live * (on.watching ? on.x * -0.05 : s.tilt), dt)
       const breath = live * Math.sin(k * 2.1)
-      pose(head, pitch + breath * 0.012 - jump * 0.1, yaw, tilt)
-      head.position.y = rest.get(head)!.y + breath * 0.004 + lag * 0.12
-      belly?.scale.set(1 + breath * 0.022, 1 + breath * 0.012, 1 + breath * 0.05)
+
+      // Syllables run on without a full stop; the only pause is a quick gulp of air.
+      const chat = talk && live * (0.62 + 0.38 * Math.sin(k * 2.7) * Math.sin(k * 1.1 + 1)) * (1 - clamp(Math.sin(k * 1.25) * 9 - 8, 0, 1))
+      const open = chat * Math.abs(Math.sin(k * 10 + Math.sin(k * 3.1) * 1.6))
+      pose(jaw, live * (open - 1) * talk)
+      const n = agree(dt)
+      const yes = nod * live * (n < 0.9 ? Math.sin((n / 0.9) * Math.PI * 2) ** 2 : 0)
+      const r = growl(dt)
+      const hungry = rumble * live * (r < 1.3 ? Math.sin((r / 1.3) * Math.PI) : 0)
+      const quiver = hungry * Math.sin(r * 46)
+      const p = lookout(dt)
+      const tall = peek * live * smoothstep(p, 0, 0.16) * (1 - smoothstep(p, 1.5, 1.9))
+
+      pose(
+        head,
+        turn * (pitch + breath * 0.012 - jump * 0.1) + chat * Math.sin(k * 4.7) * 0.06 + yes * 0.17 + hungry * 0.13,
+        turn * yaw + tall * Math.sin(p * 5.2) * 0.42,
+        turn * tilt + chat * Math.sin(k * 2.3) * 0.07,
+      )
+      head.position.y = rest.get(head)!.y + breath * 0.004 + lag * 0.12 + tall * 0.045
+      belly?.scale.set(1 + breath * 0.022 + quiver * 0.02, 1 + breath * 0.012 - quiver * 0.016, 1 + breath * 0.05 + quiver * 0.05)
 
       pose(hat, lag * 1.6, (chase.hatYaw(yaw, dt) - yaw) * 0.5, (chase.hatTilt(tilt, dt) - tilt) * 0.9 - yaw * 0.05 + tuft)
 
@@ -147,7 +196,7 @@ export function createRig(root: THREE.Object3D, seed = 0) {
 
       // `reach` is for little ones with their arms up: they flap in bursts to be picked up.
       const g = wave(dt)
-      const flap = reach * live * (Math.sin(k * 1.8) * 0.06 + (g < 1.1 ? Math.sin(g * 21) * Math.sin((g / 1.1) * Math.PI) * 0.26 : 0))
+      const flap = reach * live * (Math.sin(k * 1.8) * 0.06 + (g < 1.1 ? Math.sin(g * 21) * Math.sin((g / 1.1) * Math.PI) * 0.26 : 0)) + chat * Math.sin(k * 5.3) * 0.16
       arms.forEach((a, i) =>
         pose(a, live * Math.sin(k * 1.05 + i * 1.7) * 0.07, 0, (i ? 1 : -1) * (0.03 - droop + breath * 0.025 + jump * 0.3 + flap - lag * 0.8)),
       )
@@ -167,7 +216,7 @@ export function createRig(root: THREE.Object3D, seed = 0) {
  * Slides a fur-coloured eyelid over the painted eyes and gives them a glint that drifts with the gaze.
  * The second UV set says where the eyes are: left eye on the left half, right eye on the right.
  */
-export function addEyes(root: THREE.Object3D, color: string, { glints = [9, 9, 9, 9], brows = [9, 0, 9, 0] }: { glints?: number[]; brows?: number[] }, eyes: { shut: { value: number }; gaze: { value: THREE.Vector2 } }) {
+export function addEyes(root: THREE.Object3D, color: string, { glints = [9, 9, 9, 9], brows = [9, 0, 9, 0] }: Traits, eyes: { shut: { value: number }; gaze: { value: THREE.Vector2 } }) {
   const uniforms = {
     uShut: eyes.shut,
     uGaze: eyes.gaze,

@@ -2,8 +2,8 @@
 
 export type Dish = { id: string; ko: string; en: string; note: string; paper: string }
 
-/** Files live in /public. `model` is a GLB; without one the cut-out picture floats instead. */
-export type Animal = { still: string; model?: string; alt: string }
+/** Files live in /public. `model` is a GLB; without one the cut-out picture floats instead. `yaw` turns it sideways. */
+export type Animal = { still: string; model?: string; alt: string; yaw?: number }
 
 export type Course = {
   id: string
@@ -11,6 +11,8 @@ export type Course = {
   ink: 'red' | 'green'
   line: string
   hosts: Animal[]
+  /** What the first host keeps saying, over and over. */
+  chatter?: string[]
   idle: string
   cheer: string
   dishes: Dish[]
@@ -53,10 +55,11 @@ export const courses: Course[] = [
     ink: 'green',
     line: '후루룩 소리 크게 내도 되는 크리스마스',
     hosts: [
-      { still: 'cast/bluebird.webp', alt: '날개를 활짝 편 파랑새' },
-      { still: 'cast/fox.webp', alt: '신나서 웃는 여우' },
+      { still: 'cast/bluebird.webp', alt: '쉬지 않고 떠드는 파랑새', yaw: 0.3 },
+      { still: 'cast/ku.webp', alt: '활짝 웃으며 들어주는 여우 쿠', yaw: -0.3 },
     ],
-    idle: '둘은 벌써 면 얘기로 한 시간째',
+    chatter: ['근데 있잖아', '내 말 좀 들어봐', '아니 그게 아니라', '면은 말이야', '아 맞다!', '어디까지 했더라?', '그래서 내가 그랬지', '쿠, 듣고 있지?'],
+    idle: '파랑새는 한 시간째 면 얘기 중. 쿠는 듣는 중.',
     cheer: '우리도 그거 고르려고 했는데!',
     dishes: [
       { id: 'aglio', ko: '알리오 올리오', en: 'Aglio e Olio', note: '파프리카 가루로 한층 더 맛을 업그레이드 시킨 알리오 올리오', paper: PINE },
@@ -69,14 +72,17 @@ export const courses: Course[] = [
     title: 'STEW',
     ink: 'red',
     line: '밥 한 공기는 서비스, 두 공기도 서비스',
-    hosts: [{ still: 'cast/beaver.webp', alt: '배를 움켜쥔 배고픈 비버' }],
-    idle: '배가 고파서 이러고 있습니다',
+    hosts: [
+      { still: 'cast/marmot.webp', alt: '배를 움켜쥔 배고픈 마멋', yaw: 0.1 },
+      { still: 'cast/meerkat.webp', alt: '깜짝 놀라 두리번거리는 미어캣', yaw: -0.14 },
+    ],
+    idle: '마멋은 배고프고, 미어캣은 망보는 중',
     cheer: '이제 좀 살 것 같아요…',
     dishes: [
       { id: 'galbijjim', ko: '갈비찜', en: 'Galbijjim', note: '제일 오래 걸리는 메뉴. 그래도 고르시면 합니다.', paper: HONEY },
       { id: 'kimchijjigae', ko: '김치찌개', en: 'Kimchi Jjigae', note: '전골처럼 오랜시간 자글자글 졸인 삼겹살 가득 김치찌개', paper: MINT },
       { id: 'budaejjigae', ko: '부대찌개', en: 'Budae Jjigae', note: '부대찌개는 산마루에서만 먹나요?', paper: PINE },
-      { id: 'dakbokkeumtang', ko: '닭볶음탕', en: 'Dakbokkeumtang', note: '감자까지 빨갛게 졸였습니다. 아래 사는 병아리한테는 비밀이에요.', paper: SKY },
+      { id: 'dakbokkeumtang', ko: '닭볶음탕', en: 'Dakbokkeumtang', note: '감자까지 빨갛게 졸였습니다. 아래 사는 피피새한테는 비밀이에요.', paper: SKY },
     ],
   },
   {
@@ -84,8 +90,8 @@ export const courses: Course[] = [
     title: 'RICE',
     ink: 'green',
     line: '불맛은 셰프의 자존심입니다',
-    hosts: [{ still: 'cast/hawk.webp', alt: '눈썹을 치켜세운 근엄한 매' }],
-    idle: '밥알 하나하나 지켜보고 있다',
+    hosts: [{ still: 'cast/bungi.webp', alt: '눈썹을 치켜세운 근엄한 붱이' }],
+    idle: '붱이가 밥알 하나하나 지켜보고 있다',
     cheer: '…훌륭한 선택이다',
     dishes: [
       { id: 'kimchirice', ko: '김치볶음밥', en: 'Kimchi Fried Rice', note: '마법의 백색가루 미원은 조금만 넣을께요', paper: MINT },
@@ -98,8 +104,8 @@ export const courses: Course[] = [
     title: 'PAN',
     ink: 'red',
     line: '프라이팬 하나로 어디까지 되나 봅시다',
-    hosts: [{ still: 'cast/chick.webp', alt: '옆을 흘겨보는 노란 병아리' }],
-    idle: '계란말이에 대해서는 노코멘트',
+    hosts: [{ still: 'cast/pipi.webp', alt: '고개를 갸웃거리는 노란 피피새', yaw: -0.42 }],
+    idle: '피피새, 계란말이에 대해서는 노코멘트',
     cheer: '…못 본 걸로 할게요',
     dishes: [
       { id: 'pancake', ko: '팬케익', en: 'Pancake', note: '이거 믹스에 물만 넣으면 되는거 맞나요', paper: PINE },

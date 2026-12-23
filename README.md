@@ -34,10 +34,10 @@ An animal with a `model` floats in 3D. One without floats as a cut-out picture. 
 How the order reaches the chef: on a phone, the button opens the share sheet. On a computer, it copies the order to
 paste. Nothing is stored on a server; her picks are remembered only in her browser.
 
-## The 3D chipmunks
+## The 3D animals
 
-All four were made with Seed3D 3.0 on Kie.ai from a front and a back picture. The grumpy little one is the smiling one
-with a repainted face and redder fur. To add another animal:
+They were made with Seed3D 3.0 on Kie.ai from a front and a back picture. The grumpy little chipmunk is the smiling one
+with a repainted face and redder fur. The zebra and the penguins are still pictures. To add another animal:
 
 1. Shrink the model. Seed3D files arrive at about 60 MB with flat colours; this gets one under 1 MB and bakes in soft
    shadows.
@@ -48,6 +48,8 @@ with a repainted face and redder fur. To add another animal:
 
 2. Start `npm run dev`, open `/tools/measure.html?m=/models/name.glb` and read off where the neck, ears, arms, tail and
    eyes are. Write them down in `tools/rigs/name.json`, starting from a copy of `sunny.json`.
+   `extras` holds its temperament: `talk` for somebody who never stops, `nod`, `scan`, `rumble`, `peek` and so on. They
+   are explained at the top of `src/three/rig.ts`.
 
 3. Shrink it again with that file at the end. The model now has bones and eyelids, and comes to life on the page.
 

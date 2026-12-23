@@ -61,7 +61,7 @@ export function rig(doc, spec, smooth) {
     for (const [name, p] of Object.entries(spec.parts)) {
       const { d, t } = along(v, p.line)
       // `below` keeps an arm from tugging at a chin that hangs over it.
-      const reach = p.below === undefined ? 1 : 1 - ease(p.below - 0.012, p.below + 0.012, v[1])
+      const reach = p.below === undefined ? 1 : 1 - ease(p.below - (p.edge ?? 0.012), p.below + (p.edge ?? 0.012), v[1])
       const member = (1 - ease(p.r, p.r * 1.35, d)) * reach
       if (p.on === 'body') outside = Math.max(outside, member)
       pull[name] = member * ease(0, p.from ?? 0.4, t)
