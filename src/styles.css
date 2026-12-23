@@ -155,7 +155,7 @@ li:nth-child(2) .dish[aria-pressed='true'] .stamp { rotate: 7deg; }
 .order__empty .floater { width: min(calc(82 * var(--u)), 440px); margin-bottom: 40px; }
 .order .chatter { background: var(--card); color: var(--green); border-color: var(--green); }
 .order__pika { width: 200px; justify-self: center; margin: 40px 0 34px; }
-.order__sulk { text-wrap: balance; font-size: clamp(20px, calc(5.4 * var(--u)), 26px); line-height: 1.4; margin-bottom: 20px; }
+.order__hello { text-wrap: balance; font-size: clamp(20px, calc(5.4 * var(--u)), 26px); line-height: 1.4; margin-bottom: 20px; }
 .card { --ink: var(--red); position: relative; z-index: 1; display: grid; gap: 22px; background: var(--card); color: var(--cocoa); padding: 22px 20px 24px; margin-top: 10px; box-shadow: 0 18px 40px -18px rgb(4 40 20 / 0.7); }
 .card__stamps { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: 10px; align-content: start; }
 .card__stamps[data-many='1'] { --cols: 4; }

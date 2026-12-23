@@ -87,8 +87,8 @@ type Traits = {
   weep?: number
   tears?: number[][]
   onion?: number[]
-  /** Puffs its cheeks up in a sulk. */
-  huff?: number
+  /** Waves its raised left arm (as you look at it) at whoever is watching. */
+  greet?: number
   /** Leaps onto the highest thing around, over and over. */
   climb?: number
   /** Pops up tall to keep a lookout. */
@@ -122,13 +122,12 @@ export function createRig(root: THREE.Object3D, seed = 0) {
   let traits: Traits = {}
   root.traverse((o) => void (o.userData.lid && (traits = o.userData)))
   const pep = traits.pep ?? 1
-  const { reach = 0, droop = 0, tuft = 0, turn = 1, look = [0, 0], talk = 0, nod = 0, scan = 0, weep = 0, huff = 0, climb = 0, peek = 0 } = traits
+  const { reach = 0, droop = 0, tuft = 0, turn = 1, look = [0, 0], talk = 0, nod = 0, scan = 0, weep = 0, greet = 0, climb = 0, peek = 0 } = traits
   const eyes = { shut: { value: 0 }, gaze: { value: new THREE.Vector2() } }
   if (traits.lid) addEyes(root, traits.lid, traits, eyes)
 
   const cry = weep && head && traits.tears ? createTears(head, traits.tears) : undefined
   const onion = weep && traits.onion ? giveOnion(bone('body')!, traits.onion) : undefined
-  const cheeks = pair('cheek')
 
   const s = { spin: 0, spinV: 0, hop: 9, yaw: look[0], pitch: look[1], tilt: 0, flick: 0 }
   const chase = {
@@ -148,7 +147,6 @@ export function createRig(root: THREE.Object3D, seed = 0) {
   const flick = whim(1.5 + seed * 0.6, 2.5, 7)
   const wave = whim(1.2, 2.5, 5)
   const agree = whim(1.5, 1.6, 3.4)
-  const pout = whim(1.4, 2.8, 5)
   const lookout = whim(1.8, 3.5, 6.5)
   let twice = false
 
@@ -210,10 +208,6 @@ export function createRig(root: THREE.Object3D, seed = 0) {
       if (talk) pose(jaw, live * (open - 1) * talk)
       const n = agree(dt)
       const yes = nod * live * (n < 0.9 ? Math.sin((n / 0.9) * Math.PI * 2) ** 2 : 0)
-      const r = pout(dt)
-      const puff = huff * live * smoothstep(r, 0, 0.35) * (1 - smoothstep(r, 1.5, 1.65))
-      cheeks.forEach((o) => o?.scale.setScalar(1 + puff * 0.26))
-
       // Three hiccuping sobs, a long sniff, and again.
       const beat = (k * 0.36) % 1
       const sob = weep * live * (beat < 0.55 ? Math.sin((beat / 0.55) * Math.PI * 3) ** 2 * (1 - beat) : 0)
@@ -254,8 +248,16 @@ export function createRig(root: THREE.Object3D, seed = 0) {
       // `reach` is for little ones with their arms up: they flap in bursts to be picked up.
       const g = wave(dt)
       const flap = reach * live * (Math.sin(k * 1.8) * 0.06 + (g < 1.1 ? Math.sin(g * 21) * Math.sin((g / 1.1) * Math.PI) * 0.26 : 0)) + chat * Math.sin(k * 5.3) * 0.16 + sob * 0.05
+      // Hello, hello, hello, short rest. Only ever swings away from the head.
+      const hello = (k * 0.3) % 1
+      const waving = greet * live * smoothstep(hello, 0, 0.08) * (1 - smoothstep(hello, 0.62, 0.72)) * (0.5 - 0.5 * Math.cos(k * 12)) * 0.42
       arms.forEach((a, i) =>
-        pose(a, live * Math.sin(k * 1.05 + i * 1.7) * 0.07, 0, (i ? 1 : -1) * (0.03 - droop + breath * 0.025 + jump * 0.3 + up.air * 1.3 + flap - lag * 0.8)),
+        pose(
+          a,
+          live * Math.sin(k * 1.05 + i * 1.7) * 0.07,
+          0,
+          (i ? 1 : -1) * (0.03 - droop + breath * 0.025 + jump * 0.3 + up.air * 1.3 + flap - lag * 0.8) + (i ? 0 : waving),
+        ),
       )
       feet.forEach((o, i) => pose(o, live * Math.sin(k * 1.35 + i * 2.2) * 0.14 - lag * 1.5, 0, 0))
 

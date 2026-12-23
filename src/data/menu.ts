@@ -62,7 +62,7 @@ export const pika: Animal = {
   name: '피카',
   still: 'cast/pika.webp',
   model: 'models/pika.glb',
-  alt: '볼을 잔뜩 부풀리고 삐진 피카',
+  alt: '한 손을 번쩍 들고 활짝 웃는 피카',
   says: ['요리 레시피는 / 제 유튜브를 / 참고해주시피카! / 마음에 들면 / 좋댓구알 / 부탁드리피카!'],
 }
 export const penguins = ['cast/penguin-scarf.webp', 'cast/penguin-bow.webp']

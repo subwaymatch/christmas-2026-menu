@@ -53,7 +53,7 @@ and the penguins are still pictures. 붱이, 마멋 and 피카 had a stray secon
 
 2. Start `npm run dev`, open `/tools/measure.html?m=/models/name.glb` and read off where the neck, ears, arms, tail and
    eyes are. Write them down in `tools/rigs/name.json`, starting from a copy of `sunny.json`.
-   `extras` holds its temperament: `talk` for somebody who never stops, `weep`, `climb`, `scan`, `peek` and so on. They
+   `extras` holds its temperament: `talk` for somebody who never stops, `weep`, `climb`, `scan`, `peek`, `greet` and so on. They
    are explained at the top of `src/three/rig.ts`.
 
 3. Shrink it again with that file at the end. The model now has bones and eyelids, and comes to life on the page.

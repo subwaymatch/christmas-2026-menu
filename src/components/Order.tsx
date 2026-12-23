@@ -62,7 +62,7 @@ export function Order({ picks, onRemove, cheer, ref }: Props) {
         <div className="order__empty">
           <Floater animal={pika} seed={0.6} />
           <div>
-            <p className="order__sulk">아직 하나도 안 골라서 피카가 삐졌뿌. 그래도 홍보는 한뿌.</p>
+            <p className="order__hello">아직 하나도 안 골랐지만 피카는 긍정적이뿌. 천천히 고르면 된뿌!</p>
             <a className="button" href="#noodle-title">메뉴 보러 가기</a>
           </div>
         </div>
