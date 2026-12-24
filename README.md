@@ -30,7 +30,7 @@ Without it, KakaoTalk shows the link but not the cover picture.
 
 Speech bubbles are the `says` lines in `menu.ts`. Each line is one thing an animal says, and ` / ` marks where the bubble
 breaks it into pieces. The small button next to a name opens all of them at once.
-In a group, `mouths` says where each line comes from. `turn` makes two of them answer each other, like 미지 and 소미. The penguins' song is `chant`.
+In a group, `mouths` says where each line comes from. `turn` makes two of them answer each other, like 미지 and 소미. Whoever jumps, like 쿠, carries the bubble along. The penguins' song is `chant`.
 
 The patterns behind the animals are [Tabbied](https://tabbied.com/docs/) designs. Each section's `backdrop` in `menu.ts`
 holds its design, colors and seed; a new seed gives a new arrangement. A design not used yet also needs one import in

@@ -133,9 +133,23 @@ export async function mountStage(canvas: HTMLCanvasElement, url: string, opts: {
     set.add(turntable, shadow.mesh)
     const rig = createRig(figure, opts.seed + i * 1.9)
     if (rig.climbs) turntable.add(giftBox())
-    return { rig, shadow, size: crowd > 1 ? size * 0.62 : 1 }
+    return { figure, rig, shadow, size: crowd > 1 ? size * 0.62 : 1 }
   })
   const paper = canvas.getContext('2d')!
+
+  // Whoever jumps takes their speech bubble along: `--head` is how high the head is, in % of the picture.
+  const jumper = cast.length === 1 && cast[0].rig.climbs ? cast[0].figure : null
+  const crown = new THREE.Vector3()
+  let head = 0
+  const carry = () => {
+    if (!jumper) return
+    jumper.updateWorldMatrix(true, false)
+    crown.set(0, 1, 0).applyMatrix4(jumper.matrixWorld).project(studio.camera)
+    const now = Math.round((crown.y + 1) * 500 * (1 + headroom)) / 10
+    if (now === head) return
+    head = now
+    canvas.parentElement!.style.setProperty('--head', `${now}`)
+  }
   const calm = matchMedia('(prefers-reduced-motion: reduce)')
   const look = { x: 0, y: 0, at: -9e9 }
   let dragging = false
@@ -156,6 +170,7 @@ export async function mountStage(canvas: HTMLCanvasElement, url: string, opts: {
         shadow.material.opacity = Math.max(0.9 - lift * 3.5, 0.15)
       })
       studio.shoot(set, paper, headroom)
+      carry()
     },
   }
   const resize = () => {

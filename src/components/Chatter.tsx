@@ -40,7 +40,12 @@ export function Chatter({ says: lines, mouths, turn, wait = 0 }: Props) {
   const place: React.CSSProperties = x ? { left: side ? 'auto' : `${x}%`, right: side ? `${100 - x}%` : 'auto', bottom: `${y}%` } : {}
 
   // Without motion the first line simply stands there, whole.
-  if (calm) return <p className={`chatter is-calm ${side}`} style={place}>{lines[0].replaceAll(' / ', ' ')}</p>
+  if (calm)
+    return (
+      <p className={`chatter is-calm ${side}`} style={place}>
+        {lines[0].split(' / ').map((piece) => <span key={piece}>{piece} </span>)}
+      </p>
+    )
 
   if (turn !== undefined && i % 2 !== turn) return null
 

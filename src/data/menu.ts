@@ -60,7 +60,7 @@ export const sunny: Animal = {
   model: 'models/chipmunk-sunny.glb',
   alt: '두 팔을 벌리고 방긋 웃는 아기 다람쥐',
   says: ['미지당!'],
-  mouths: [[78, 72, 'right']],
+  mouths: [[75, 58, 'right']],
   turn: 0,
 }
 export const grumpy: Animal = {
@@ -70,7 +70,7 @@ export const grumpy: Animal = {
   model: 'models/chipmunk-grumpy.glb',
   alt: '엄마를 닮아 입이 삐죽 나온 아기 다람쥐',
   says: ['소미당!'],
-  mouths: [[20, 74, 'left']],
+  mouths: [[25, 58, 'left']],
   turn: 1,
 }
 export const pika: Animal = {
