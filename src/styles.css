@@ -94,6 +94,7 @@ img { display: block; max-width: 100%; }
 .family .floater:nth-child(2) { left: 35%; }
 .family .is-little { top: auto; bottom: 0; left: 27.5%; width: 37%; }
 .family .is-little:nth-child(4) { left: 69.5%; bottom: 3%; }
+.family .is-little:nth-child(4) .is-calm { bottom: 80% !important; } /* both stand there at once */
 .family .aside { position: absolute; left: 11%; bottom: 3%; width: 6em; }
 
 /* ---------- stamps ---------- */
@@ -134,8 +135,18 @@ img { display: block; max-width: 100%; }
 .course__stage .floater { width: min(calc(88 * var(--u)), 460px); }
 .course__stage[data-hosts='2'] .floater { width: 66%; margin-inline: -9%; }
 .course__stage[data-hosts='2'] .floater:nth-of-type(2) { width: 55%; margin-left: -6%; }
-.course__stage[data-hosts='2'] .floater:nth-of-type(2) .chatter { left: 6%; bottom: 96%; }
-.course__stage[data-hosts='2'] .floater:nth-of-type(3) .chatter { left: auto; right: 5%; bottom: 107%; border-radius: 16px 16px 2px 16px; transform-origin: 100% 100%; }
+.course__stage[data-hosts='2'] .chatter { border-radius: 16px; }
+.course__stage[data-hosts='2'] .chatter::after { content: ''; position: absolute; bottom: -5.5px; width: 9px; height: 9px; border: solid var(--ink); border-width: 0 1px 1px 0; background: var(--paper); transform: skewX(var(--lean, 0deg)) rotate(45deg); }
+/* The first one's bubble ends before the neighbour's ears, however long the words are. */
+.course__stage[data-hosts='2'] .floater:nth-of-type(2) .chatter { --lean: 24deg; left: auto; right: max(30% - 40px, 50% - 83px); bottom: 91%; transform-origin: calc(100% - 58px) 100%; }
+.course__stage[data-hosts='2'] .floater:nth-of-type(2) .chatter::after { right: 54px; }
+@media (max-width: 359px) { .course__stage[data-hosts='2'] .floater:nth-of-type(2) .chatter { right: 0; padding-inline: 8px; } }
+/* Standing still there is no room for a whole story next to somebody else's. The button has it all. */
+.course__stage[data-hosts='2'] .floater:nth-of-type(2) .is-calm span + span { display: none; }
+.course__stage[data-hosts='2'] .is-calm { max-width: 13.2em; }
+/* The second one jumps, and the bubble with it. */
+.course__stage[data-hosts='2'] .floater:nth-of-type(3) .chatter { left: 45%; bottom: calc(var(--head, 87) * 1% + 2%); translate: -50%; transform-origin: 50% 100%; }
+.course__stage[data-hosts='2'] .floater:nth-of-type(3) .chatter::after { left: calc(50% - 5px); }
 .course__stage[data-hosts='crowd'] { justify-content: flex-start; }
 .course__stage[data-hosts='crowd'] .floater { width: 60%; margin-left: 2%; }
 .course__stage[data-hosts='crowd'] .floater .chatter { left: 82%; bottom: 58%; }

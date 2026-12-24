@@ -7,7 +7,7 @@ export function Hero() {
     <header className="hero ink-red">
       <h1>
         <span className="hero__word" lang="en">NOJIMARU</span>
-        <span className="hero__line">올해 크리스마스엔 뭐가 먹고 싶어?</span>
+        <span className="hero__line">돌아온 노지마루 할리데이 팝업</span>
         <span className="hero__title">성탄특선</span>
       </h1>
       <div className="hero__frame" aria-hidden="true" />
