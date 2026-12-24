@@ -13,8 +13,13 @@ export type Animal = {
   tint?: string
   /** Speech bubble. Pieces between " / " pop up one after another. */
   says?: string[]
-  /** Where the bubbles come from, line by line: [% from the left, % from the bottom] of the picture. */
-  mouths?: [number, number][]
+  /**
+   * Where the bubbles come from, line by line: [% from the left, % from the bottom] of the picture.
+   * On the right half they open to the left, to stay on the page, unless a third value says otherwise.
+   */
+  mouths?: [x: number, y: number, opens?: 'left' | 'right'][]
+  /** For two who take turns: 0 goes first, 1 answers. */
+  turn?: 0 | 1
   /** This many copies of the model, all over the place. */
   crowd?: number
   /** Room to jump, as a share of its own picture. */
@@ -41,7 +46,7 @@ const HONEY = '#efb84a'
 export const chef: Animal = {
   still: 'cast/chipmunk-chef.webp',
   model: 'models/chipmunk-chef.glb',
-  alt: '요리사 모자를 쓰고 초록 줄무늬 목도리를 두른 뾰로통한 다람쥐',
+  alt: '요리사 모자를 쓰고 초록 줄무늬 목도리를 두른, 인자하게 웃는 다람쥐',
 }
 export const her: Animal = {
   still: 'cast/chipmunk-her.webp',
@@ -54,13 +59,19 @@ export const sunny: Animal = {
   still: 'cast/chipmunk-sunny.webp',
   model: 'models/chipmunk-sunny.glb',
   alt: '두 팔을 벌리고 방긋 웃는 아기 다람쥐',
+  says: ['미지당!'],
+  mouths: [[78, 72, 'right']],
+  turn: 0,
 }
 export const grumpy: Animal = {
   name: '소미',
   tint: '#9c4418',
   still: 'cast/chipmunk-grumpy.webp',
   model: 'models/chipmunk-grumpy.glb',
-  alt: '부모님을 닮아 입이 삐죽 나온 아기 다람쥐',
+  alt: '엄마를 닮아 입이 삐죽 나온 아기 다람쥐',
+  says: ['소미당!'],
+  mouths: [[20, 74, 'left']],
+  turn: 1,
 }
 export const pika: Animal = {
   name: '피카',

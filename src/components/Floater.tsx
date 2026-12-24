@@ -54,7 +54,7 @@ export function Floater({ animal, yaw = 0, seed = 0, className = '' }: Props) {
       </div>
       <i className="floater__shadow" />
       {model && <canvas ref={canvas} role="img" aria-label={`${animal.alt}. 좌우로 돌려볼 수 있어요.`} aria-hidden={!live} />}
-      {animal.says && <Chatter lines={animal.says} mouths={animal.mouths} wait={seed * 260} />}
+      {animal.says && <Chatter says={animal.says} mouths={animal.mouths} turn={animal.turn} wait={seed * 260} />}
       {animal.name && <Nameplate animal={animal} />}
     </div>
   )
